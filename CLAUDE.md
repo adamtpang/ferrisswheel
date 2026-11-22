@@ -12,7 +12,7 @@ Session name: `🦁 fearset`.
 - Vercel: project `fearset` in `adamtpangs-projects`, linked to the repo, framework Next.js, production branch `main`
 - Git-triggered builds are off (Ignored Build Step `exit 0`), per the rule for vercel.app-only sites.
   Deploy by hand from this folder: `vercel deploy --prod --scope adamtpangs-projects`, only from a clean, pushed commit.
-- No custom domain. Not yet in `Aether/fleet.json`; no PostHog by design.
+- No custom domain. Listed in `Aether/fleet.json` (tier 3, added 2026-11-21); no PostHog by design.
 - Design: tim.blog-inspired system (DM Sans, warm paper, navy ink, blue pills). Direction and the
   line not to cross (no gold, no Tim branding): `docs/design/TIM_BLOG_DIRECTION.md`.
 

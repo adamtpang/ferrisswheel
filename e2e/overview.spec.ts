@@ -7,6 +7,7 @@ const PILLS: [string, string, string][] = [
   ["80/20", "/audit", "80/20 audit"],
   ["One thing", "/focus", "Today's one thing"],
   ["Yes / no", "/filter", "Yes / no filter"],
+  ["Reset", "/reset", "Overwhelm reset"],
   ["Journal", "/journal", "Journal"],
   ["Interview", "/interview", "Self-interview"],
 ];
@@ -20,7 +21,7 @@ test("overview and glass nav bar reach every tool", async ({ page, baseURL }) =>
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design the life you want, one exercise at a time.");
   await expect(nav.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
   const cards = page.getByRole("region", { name: "The tools" }).getByRole("link");
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(8);
   await expect(page.getByText("Everything stays in this browser. No account, no tracking.")).toBeVisible();
 
   // Every pill opens its tool, marks itself current, and stays in view.

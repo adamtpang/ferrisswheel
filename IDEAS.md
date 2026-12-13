@@ -22,7 +22,7 @@ reason to come back, is Tim's own or his core framing, and connects to the tools
    questions for yourself, redo yearly, see last year's answers side by side.
 5. **Yes / no filter** (BUILT 2026-12-12, `/filter/[id]`) (Tribe: Tim Urban, Esther Dyson, Derek Sivers, Turia Pitt, Jerzy Gregorek).
    Describe the request, run five quick tests, get a verdict, keep a log of what you declined.
-6. **Overwhelm reset** (Tribe, the overwhelm answers combined). Body checks, boundary check, brain
+6. **Overwhelm reset** (BUILT 2026-12-12, `/reset/[id]`) (Tribe, the overwhelm answers combined). Body checks, boundary check, brain
    dump, tag what matters and what you can act on now, name what to drop, one focus sentence.
 7. **Mini-retirement planner** (4HWW). Monthly cost abroad vs at home, months of runway, a
    countdown checklist, and links into fear-setting and dreamlining.

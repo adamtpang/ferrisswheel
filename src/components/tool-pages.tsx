@@ -10,6 +10,7 @@ import * as filters from "@/lib/filters";
 import * as focus from "@/lib/focus";
 import * as interviews from "@/lib/interviews";
 import * as journal from "@/lib/journal";
+import * as resets from "@/lib/resets";
 import * as runs from "@/lib/runs";
 import { tool, type ToolKey } from "@/lib/tools";
 
@@ -36,6 +37,10 @@ export function usePlans() {
 export function useRequests() {
   const raw = useSyncExternalStore(filters.subscribe, filters.snapshot, filters.serverSnapshot);
   return useMemo(() => (raw === null ? null : filters.parseRequests(raw)), [raw]);
+}
+export function useResets() {
+  const raw = useSyncExternalStore(resets.subscribe, resets.snapshot, resets.serverSnapshot);
+  return useMemo(() => (raw === null ? null : resets.parseResets(raw)), [raw]);
 }
 export function useJournal() {
   const raw = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
@@ -209,6 +214,26 @@ export function FilterPage() {
   };
   const blurb = no > 0 ? `${tool("filter").blurb} ${no} declined so far.` : undefined;
   return <ToolPage k="filter" blurb={blurb} action="New request" onStart={start} rows={rows} empty="None yet. Run the next request you get through it." />;
+}
+
+export function ResetPage() {
+  const router = useRouter();
+  const list = useResets();
+  const rows =
+    list?.map((r) => ({
+      id: r.id,
+      href: `/reset/${r.id}`,
+      title: r.focus.trim() || "No next step written",
+      meta: `${fmtShort(r.createdAt)} · ${resets.named(r).length} on your mind`,
+      figure: resets.letGo(r).length,
+      figureLabel: "let go",
+    })) ?? null;
+  const start = () => {
+    const r = resets.newReset();
+    resets.saveReset(r);
+    router.push(`/reset/${r.id}`);
+  };
+  return <ToolPage k="reset" action="Start a reset" onStart={start} rows={rows} empty="None yet. Come here when it is all too much." />;
 }
 
 export function JournalPage() {

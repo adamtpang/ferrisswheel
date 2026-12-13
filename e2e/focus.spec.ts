@@ -47,17 +47,17 @@ test("today's one thing works end to end and stays on the device", async ({ page
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByRole("button", { name: "25 min" })).toBeDisabled();
   // The fake clock still ticks in real time between steps, so allow a few seconds of slack.
-  await page.clock.runFor("10:00");
+  await page.clock.fastForward("10:00");
   await expect(timer).toHaveText(/^1[45]:\d\d$/);
   await expect(page).toHaveTitle(/^1[45]:\d\d · focus$/);
   await page.getByRole("button", { name: "Pause" }).click();
   const paused = await timer.textContent();
-  await page.clock.runFor("05:00");
+  await page.clock.fastForward("05:00");
   await expect(timer).toHaveText(paused!);
   await page.getByRole("button", { name: "Resume" }).click();
   await page.reload();
   await expect(timer).toHaveText(/^1[45]:\d\d$/);
-  await page.clock.runFor("15:01");
+  await page.clock.fastForward("15:01");
   await expect(timer).toHaveText("25:00");
   await expect(page.getByText("1 block finished today.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Start" })).toBeVisible();

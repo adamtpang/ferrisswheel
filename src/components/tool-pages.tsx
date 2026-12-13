@@ -12,6 +12,7 @@ import * as interviews from "@/lib/interviews";
 import * as journal from "@/lib/journal";
 import * as resets from "@/lib/resets";
 import * as runs from "@/lib/runs";
+import * as trips from "@/lib/trips";
 import { tool, type ToolKey } from "@/lib/tools";
 
 type Row = { id: string; href: string; title: string; meta: string; figure: ReactNode; figureLabel: string };
@@ -41,6 +42,10 @@ export function useRequests() {
 export function useResets() {
   const raw = useSyncExternalStore(resets.subscribe, resets.snapshot, resets.serverSnapshot);
   return useMemo(() => (raw === null ? null : resets.parseResets(raw)), [raw]);
+}
+export function useTrips() {
+  const raw = useSyncExternalStore(trips.subscribe, trips.snapshot, trips.serverSnapshot);
+  return useMemo(() => (raw === null ? null : trips.parseTrips(raw)), [raw]);
 }
 export function useJournal() {
   const raw = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
@@ -234,6 +239,26 @@ export function ResetPage() {
     router.push(`/reset/${r.id}`);
   };
   return <ToolPage k="reset" action="Start a reset" onStart={start} rows={rows} empty="None yet. Come here when it is all too much." />;
+}
+
+export function TripPage() {
+  const router = useRouter();
+  const list = useTrips();
+  const rows =
+    list?.map((t) => ({
+      id: t.id,
+      href: `/trip/${t.id}`,
+      title: `${t.place.trim() || "Somewhere"}, ${t.months} month${t.months > 1 ? "s" : ""}`,
+      meta: `${t.start ? `Leaving ${t.start}` : fmtShort(t.createdAt)} · ${trips.doneCount(t)} of ${trips.taskCount(t)} ready`,
+      figure: trips.money(trips.totals(t).away),
+      figureLabel: "all in",
+    })) ?? null;
+  const start = () => {
+    const t = trips.newTrip();
+    trips.saveTrip(t);
+    router.push(`/trip/${t.id}`);
+  };
+  return <ToolPage k="trip" action="New plan" onStart={start} rows={rows} empty="None yet." />;
 }
 
 export function JournalPage() {

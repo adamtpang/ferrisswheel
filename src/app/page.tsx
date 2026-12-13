@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useAudits, useDreamlines, useInterviews, useJournal, usePlans, useRequests, useResets, useRuns } from "@/components/tool-pages";
+import { useAudits, useDreamlines, useInterviews, useJournal, usePlans, useRequests, useResets, useRuns, useTrips } from "@/components/tool-pages";
 import { streak } from "@/lib/journal";
 import { TOOLS, type ToolKey } from "@/lib/tools";
 
@@ -19,6 +19,7 @@ export default function Overview() {
   const plans = usePlans();
   const requests = useRequests();
   const resetList = useResets();
+  const tripList = useTrips();
   const interviews = useInterviews();
 
   const saved = (n: number | undefined) => (n ? `${n} saved` : null);
@@ -30,6 +31,7 @@ export default function Overview() {
     focus: saved(plans?.length),
     filter: saved(requests?.length),
     reset: saved(resetList?.length),
+    trip: saved(tripList?.length),
     journal: days > 1 ? `${days} days in a row` : saved(entries?.length),
     interview: saved(interviews?.length),
   };
@@ -40,7 +42,7 @@ export default function Overview() {
         <p className="text-caption font-bold uppercase tracking-label text-muted-foreground">ferrisswheel</p>
         <h1 className="text-display font-semibold tracking-tight">Design the life you want, one exercise at a time.</h1>
         <p className="text-lead text-muted-foreground">
-          Eight short lifestyle design exercises. Face a fear, price a dream, cut what drains you, protect your focus, say no more often, calm down when it is too much, and check in with yourself.
+          Nine short lifestyle design exercises. Face a fear, price a dream, cut what drains you, protect your focus, say no more often, calm down when it is too much, plan time away, and check in with yourself.
         </p>
       </header>
 

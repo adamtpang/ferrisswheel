@@ -24,7 +24,7 @@ reason to come back, is Tim's own or his core framing, and connects to the tools
    Describe the request, run five quick tests, get a verdict, keep a log of what you declined.
 6. **Overwhelm reset** (BUILT 2026-12-12, `/reset/[id]`) (Tribe, the overwhelm answers combined). Body checks, boundary check, brain
    dump, tag what matters and what you can act on now, name what to drop, one focus sentence.
-7. **Mini-retirement planner** (4HWW). Monthly cost abroad vs at home, months of runway, a
+7. **Mini-retirement planner** (BUILT 2026-12-12, `/trip/[id]`) (4HWW). Monthly cost abroad vs at home, months of runway, a
    countdown checklist, and links into fear-setting and dreamlining.
 8. **Comfort challenges** (4HWW, end of chapters 3 to 10). Eight short real-world challenges, one
    at a time, private log of tries and nerves. About six weeks.

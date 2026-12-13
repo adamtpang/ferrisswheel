@@ -1,5 +1,5 @@
 // The tools, in nav order. One list feeds the nav bar, the overview and each tool's page.
-export type ToolKey = "fear" | "dream" | "audit" | "focus" | "filter" | "reset" | "trip" | "journal" | "interview";
+export type ToolKey = "fear" | "dream" | "audit" | "focus" | "filter" | "reset" | "trip" | "challenge" | "journal" | "interview";
 
 export const TOOLS: {
   key: ToolKey;
@@ -22,6 +22,7 @@ export const TOOLS: {
   { key: "filter", href: "/filter", nav: "Yes / no", title: "Yes / no filter", blurb: "Run a request through five quick tests before you agree to it.", back: "All requests", when: "Whenever asked", also: [] },
   { key: "reset", href: "/reset", nav: "Reset", title: "Overwhelm reset", blurb: "When it is all too much: body first, empty your head, sort it, pick one thing.", back: "All resets", when: "When it is too much", also: [] },
   { key: "trip", href: "/trip", nav: "Mini-retirement", title: "Mini-retirement", blurb: "Price a few months living abroad against staying home, then count down to going.", back: "All mini-retirements", when: "Once or twice a year", also: [] },
+  { key: "challenge", href: "/challenge", nav: "Challenges", title: "Comfort challenges", blurb: "Eight small real-world dares, one at a time. Log each try and watch the nerves drop.", back: "All challenge runs", when: "About six weeks", also: [] },
   { key: "journal", href: "/journal", nav: "Journal", title: "Journal", blurb: "Five minutes, morning and night.", back: "All days", when: "Daily", also: [] },
   { key: "interview", href: "/interview", nav: "Interview", title: "Self-interview", blurb: "Answer the eleven questions every mentor got, about yourself.", back: "All interviews", when: "Yearly", also: [] },
 ];

@@ -22,6 +22,9 @@ brain dump, sort each item Now / Later / Drop / Not mine, one next-hour sentence
 Tool 9: mini-retirement planner (4HWW), built 2026-12-12 at `/trip/[id]`, storage `ferrisswheel-trips-v1`
 (`src/lib/trips.ts`): place, months, start month; costs there, still at home, one-off; total vs staying home;
 runway = (savings - one-off) / (monthly away - income); countdown checklist; links to fear-setting and dreamlining.
+Tool 10: comfort challenges (4HWW chapter-end challenges, rewritten as our own eight), built 2026-12-12 at
+`/challenge/[id]`, storage `ferrisswheel-challenges-v1` (`src/lib/challenges.ts`): one at a time (later ones locked),
+log tries with nerves before and after (0 to 10) and a note, done or skip, nerves first-to-latest per challenge.
 Tool 5: self-interview (Tribe of Mentors' 11 questions, paraphrased, never quoted), built 2026-12-12 at
 `/interview/[id]`, storage `ferrisswheel-interviews-v1` (`src/lib/interviews.ts`), yearly, review compares with the
 previous interview. Use the book's structure and math only, never its text: the repo is public. Never put Tim's name or branding in the UI beyond the footer credit.
@@ -46,8 +49,8 @@ Session name: `🎡 ferrisswheel`.
 - Storage: localStorage key `fearset-runs-v1` only (`src/lib/runs.ts`). No backend, no accounts, no analytics.
   Fear-setting content must never leave the device. Do not add PostHog or any tracker without Adam's say-so.
 - Pages: `/` is the overview (what the site is, one card per tool). Each tool has its own page listing what is
-  saved (`/fear-setting`, `/dreamline`, `/audit`, `/focus`, `/filter`, `/reset`, `/trip`, `/journal`, `/interview`, all in `src/components/tool-pages.tsx`),
-  and its editor (`/run/[id]`, `/dreamline/[id]`, `/audit/[id]`, `/focus/[date]`, `/filter/[id]`, `/reset/[id]`, `/trip/[id]`, `/journal/[date]`, `/interview/[id]`).
+  saved (`/fear-setting`, `/dreamline`, `/audit`, `/focus`, `/filter`, `/reset`, `/trip`, `/challenge`, `/journal`, `/interview`, all in `src/components/tool-pages.tsx`),
+  and its editor (`/run/[id]`, `/dreamline/[id]`, `/audit/[id]`, `/focus/[date]`, `/filter/[id]`, `/reset/[id]`, `/trip/[id]`, `/challenge/[id]`, `/journal/[date]`, `/interview/[id]`).
   The glass pill nav bar (`src/components/ToolNav.tsx`, `.glass` in globals.css) is fed by `src/lib/tools.ts`;
   add a new tool there first. Editors sit behind Suspense, and so does the nav (it reads the URL).
 - Checks before pushing to main: `npm run lint`, then `npm run test:e2e` (builds, then runs both tools end

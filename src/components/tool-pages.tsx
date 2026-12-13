@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import * as audits from "@/lib/audits";
+import * as challenges from "@/lib/challenges";
 import * as dreams from "@/lib/dreamlines";
 import * as filters from "@/lib/filters";
 import * as focus from "@/lib/focus";
@@ -46,6 +47,10 @@ export function useResets() {
 export function useTrips() {
   const raw = useSyncExternalStore(trips.subscribe, trips.snapshot, trips.serverSnapshot);
   return useMemo(() => (raw === null ? null : trips.parseTrips(raw)), [raw]);
+}
+export function useCourses() {
+  const raw = useSyncExternalStore(challenges.subscribe, challenges.snapshot, challenges.serverSnapshot);
+  return useMemo(() => (raw === null ? null : challenges.parseCourses(raw)), [raw]);
 }
 export function useJournal() {
   const raw = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
@@ -259,6 +264,29 @@ export function TripPage() {
     router.push(`/trip/${t.id}`);
   };
   return <ToolPage k="trip" action="New plan" onStart={start} rows={rows} empty="None yet." />;
+}
+
+export function ChallengePage() {
+  const router = useRouter();
+  const list = useCourses();
+  const rows =
+    list?.map((c) => {
+      const i = challenges.current(c);
+      return {
+        id: c.id,
+        href: `/challenge/${c.id}`,
+        title: i < challenges.CHALLENGES.length ? `Now: ${challenges.CHALLENGES[i].title}` : "All through",
+        meta: `Started ${fmtShort(c.createdAt)} · ${challenges.tryCount(c)} tries`,
+        figure: of(challenges.doneCount(c), challenges.CHALLENGES.length),
+        figureLabel: "done",
+      };
+    }) ?? null;
+  const start = () => {
+    const c = challenges.newCourse();
+    challenges.saveCourse(c);
+    router.push(`/challenge/${c.id}`);
+  };
+  return <ToolPage k="challenge" action="Start the challenges" onStart={start} rows={rows} empty="None yet." />;
 }
 
 export function JournalPage() {

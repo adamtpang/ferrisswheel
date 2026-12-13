@@ -2,10 +2,48 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import * as dreams from "@/lib/dreamlines";
-import { fmtDate, newRun, parseRuns, revisitDate, saveRun, serverSnapshot, snapshot, subscribe } from "@/lib/runs";
+import { fmtMonth, fmtShort, newRun, parseRuns, revisitDate, saveRun, serverSnapshot, snapshot, subscribe } from "@/lib/runs";
+
+type Row = { id: string; href: string; title: string; meta: string; figure: ReactNode; figureLabel: string };
+
+function Tool(props: { title: string; blurb: string; action: string; onStart: () => void; past: Row[] | null; empty: string }) {
+  return (
+    <section className="rounded-lg bg-card">
+      <div className="space-y-4 p-5">
+        <div className="space-y-1">
+          <h2 className="text-[21px] leading-tight font-semibold sm:text-2xl">{props.title}</h2>
+          <p className="text-base leading-[1.6] text-muted-foreground">{props.blurb}</p>
+        </div>
+        <Button size="lg" className="w-full sm:w-auto" onClick={props.onStart}>
+          {props.action}
+        </Button>
+      </div>
+      {props.past === null ? null : props.past.length === 0 ? (
+        <p className="border-t border-border px-5 py-4 text-[15px] leading-6 text-muted-foreground">{props.empty}</p>
+      ) : (
+        <ul className="divide-y divide-border border-t border-border">
+          {props.past.map((r) => (
+            <li key={r.id}>
+              <Link href={r.href} className="flex items-center gap-4 px-5 py-3 hover:bg-secondary last:rounded-b-lg">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium">{r.title}</p>
+                  <p className="text-[15px] leading-6 text-muted-foreground">{r.meta}</p>
+                </div>
+                <div className="shrink-0 text-right">
+                  <p className="text-[21px] leading-tight font-semibold tabular-nums">{r.figure}</p>
+                  <p className="text-[13px] text-muted-foreground">{r.figureLabel}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 export default function Home() {
   const router = useRouter();
@@ -26,86 +64,57 @@ export default function Home() {
     router.push(`/dreamline/${dl.id}`);
   }
 
+  const runRows: Row[] | null =
+    runs?.map((r) => ({
+      id: r.id,
+      href: `/run/${r.id}`,
+      title: `What if I ${r.title.trim() || "..."}?`,
+      meta: `${fmtShort(r.createdAt)} · revisit ${fmtMonth(revisitDate(r))}`,
+      figure: (
+        <>
+          {r.worst} <span className="text-muted-foreground">vs</span> {r.upside}
+        </>
+      ),
+      figureLabel: "pain vs upside",
+    })) ?? null;
+
+  const dreamRows: Row[] | null =
+    dreamlines?.map((d) => {
+      const picked = dreams.starred(d).map((p) => p.dream.text.trim()).filter(Boolean);
+      return {
+        id: d.id,
+        href: `/dreamline/${d.id}`,
+        title: picked.length ? picked.join(", ") : `${d.months}-month dreamline`,
+        meta: `${fmtShort(d.createdAt)} · revisit ${fmtMonth(dreams.revisitDate(d))}`,
+        figure: dreams.money(dreams.totals(d).tmi),
+        figureLabel: "a month",
+      };
+    }) ?? null;
+
   return (
-    <div className="space-y-8">
-      <header className="space-y-2">
+    <div className="space-y-6">
+      <header className="space-y-2 pb-2">
         <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[42px]">ferrisswheel</h1>
         <p className="text-base leading-[1.6] text-muted-foreground sm:text-lg">Lifestyle design exercises. Everything stays on your device.</p>
       </header>
 
-      <section className="space-y-4">
-        <div className="space-y-1">
-          <h2 className="text-[21px] leading-tight font-semibold sm:text-2xl">Fear-setting</h2>
-          <p className="text-base leading-[1.6] text-muted-foreground sm:text-lg">Define your fears instead of your goals.</p>
-        </div>
-        <Button size="lg" className="w-full sm:w-auto" onClick={start}>
-          New fear-setting
-        </Button>
-      </section>
+      <Tool
+        title="Fear-setting"
+        blurb="Define your fears instead of your goals."
+        action="New fear-setting"
+        onStart={start}
+        past={runRows}
+        empty="None yet. Redo it every 3 months."
+      />
 
-      <section className="space-y-3">
-        <h2 className="text-[13px] font-bold uppercase tracking-[0.1em]">Past runs</h2>
-        {runs === null ? null : runs.length === 0 ? (
-          <p className="text-[15px] leading-6 text-muted-foreground">None yet. Redo it every 3 months.</p>
-        ) : (
-          <ul className="divide-y divide-border rounded-lg bg-card">
-            {runs.map((r) => (
-              <li key={r.id}>
-                <Link href={`/run/${r.id}`} className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-secondary rounded-lg">
-                  <div className="min-w-0">
-                    <p className="truncate font-medium">What if I {r.title.trim() || "..."}?</p>
-                    <p className="text-[15px] leading-6 text-muted-foreground">
-                      {fmtDate(r.createdAt)} · revisit {fmtDate(revisitDate(r))}
-                    </p>
-                  </div>
-                  <p className="shrink-0 text-[21px] font-semibold tabular-nums" title="Worst case vs upside">
-                    {r.worst} <span className="text-muted-foreground">vs</span> {r.upside}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="space-y-4 border-t border-border pt-6">
-        <div className="space-y-1">
-          <h2 className="text-[21px] leading-tight font-semibold sm:text-2xl">Dreamlining</h2>
-          <p className="text-base leading-[1.6] text-muted-foreground sm:text-lg">Price your dreams and find your target monthly income.</p>
-        </div>
-        <Button size="lg" className="w-full sm:w-auto" onClick={startDreamline}>
-          New dreamline
-        </Button>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-[13px] font-bold uppercase tracking-[0.1em]">Past dreamlines</h2>
-        {dreamlines === null ? null : dreamlines.length === 0 ? (
-          <p className="text-[15px] leading-6 text-muted-foreground">None yet.</p>
-        ) : (
-          <ul className="divide-y divide-border rounded-lg bg-card">
-            {dreamlines.map((d) => {
-              const picked = dreams.starred(d).map((p) => p.dream.text.trim()).filter(Boolean);
-              return (
-                <li key={d.id}>
-                  <Link href={`/dreamline/${d.id}`} className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-secondary rounded-lg">
-                    <div className="min-w-0">
-                      <p className="truncate font-medium">{picked.length ? picked.join(", ") : `${d.months}-month dreamline`}</p>
-                      <p className="text-[15px] leading-6 text-muted-foreground">
-                        {fmtDate(d.createdAt)} · revisit {fmtDate(dreams.revisitDate(d))}
-                      </p>
-                    </div>
-                    <p className="shrink-0 text-[21px] font-semibold tabular-nums" title="Target monthly income">
-                      {dreams.money(dreams.totals(d).tmi)}
-                      <span className="text-[15px] text-muted-foreground">/mo</span>
-                    </p>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+      <Tool
+        title="Dreamlining"
+        blurb="Price your dreams and find your target monthly income."
+        action="New dreamline"
+        onStart={startDreamline}
+        past={dreamRows}
+        empty="None yet."
+      />
     </div>
   );
 }

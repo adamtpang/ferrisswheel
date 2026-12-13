@@ -96,6 +96,13 @@ export function revisitDate(run: Run): Date {
 export const fmtDate = (d: Date | string) =>
   new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 
+/** "Mar 12", with the year only when it is not this year. */
+export const fmtShort = (d: Date | string) => {
+  const date = new Date(d);
+  const sameYear = date.getFullYear() === new Date().getFullYear();
+  return date.toLocaleDateString(undefined, sameYear ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" });
+};
+
 const filled = (f: Fear) => f.define.trim() || f.prevent.trim() || f.repair.trim();
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ").trim();
 const block = (s: string) => s.trim() || "_Not filled in._";
@@ -139,3 +146,6 @@ export function toMarkdown(run: Run): string {
     "",
   ].join("\n");
 }
+
+/** "Mar 2027": month and year, for revisit dates in tight lists. */
+export const fmtMonth = (d: Date | string) => new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short" });

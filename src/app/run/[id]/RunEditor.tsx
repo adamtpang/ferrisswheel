@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { deleteRun, emptyFear, fmtDate, parseRuns, revisitDate, saveRun, serverSnapshot, snapshot, subscribe, toMarkdown, type Fear, type Run } from "@/lib/runs";
+import { deleteRun, emptyFear, fmtShort, parseRuns, revisitDate, saveRun, serverSnapshot, snapshot, subscribe, toMarkdown, type Fear, type Run } from "@/lib/runs";
 
 const STEPS = ["Fears", "Benefits", "Inaction", "Result"] as const;
 const COLS: { key: keyof Fear; label: string; hint: string }[] = [
@@ -16,6 +16,9 @@ const COLS: { key: keyof Fear; label: string; hint: string }[] = [
   { key: "prevent", label: "Prevent", hint: "How to make it less likely" },
   { key: "repair", label: "Repair", hint: "How to fix it, or who to ask" },
 ];
+
+// "an 8" and "an 11" but "a 3".
+const article = (n: number) => (n === 8 || n === 11 || n === 18 ? "an" : "a");
 
 export default function RunEditor() {
   const { id } = useParams<{ id: string }>();
@@ -74,8 +77,8 @@ export default function RunEditor() {
   return (
     <div className="space-y-6">
       <nav className="flex items-center justify-between text-sm">
-        <Link href="/" className="text-[15px] text-primary underline decoration-[#87CEFF] underline-offset-[3px]">All runs</Link>
-        <span className="text-[13px] text-muted-foreground">Saved · revisit {fmtDate(revisitDate(run))}</span>
+        <Link href="/" className="text-[15px] text-primary underline decoration-[#87CEFF] underline-offset-[3px]">Home</Link>
+        <span className="text-[13px] text-muted-foreground">Saved · revisit {fmtShort(revisitDate(run))}</span>
       </nav>
 
       <ol className="grid grid-cols-4 gap-2" aria-label="Steps">
@@ -120,9 +123,20 @@ export default function RunEditor() {
           </div>
           <div className="space-y-3">
             {run.fears.map((f, i) => (
-              <div key={i} className="grid gap-3 rounded-lg bg-card p-4 sm:grid-cols-[1fr_1fr_1fr_2.75rem] sm:gap-2 sm:bg-transparent sm:p-0">
+              <div key={i} className="grid gap-4 rounded-lg bg-card p-4 sm:grid-cols-[1fr_1fr_1fr_2.75rem] sm:gap-2 sm:bg-transparent sm:p-0">
+                <div className="-mt-1 -mr-2 flex items-center justify-between sm:hidden">
+                  <p className="text-[15px] font-semibold text-muted-foreground">Fear {i + 1}</p>
+                  <button
+                    type="button"
+                    onClick={() => removeRow(i)}
+                    className="size-11 rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    aria-label={`Remove row ${i + 1}`}
+                  >
+                    ✕
+                  </button>
+                </div>
                 {COLS.map((c) => (
-                  <div key={c.key} className="space-y-1 sm:space-y-0">
+                  <div key={c.key} className="space-y-2 sm:space-y-0">
                     <Label htmlFor={`fear-${i}-${c.key}`} className="flex flex-col items-start gap-0.5 sm:sr-only">
                       <span className="text-[13px] font-bold uppercase tracking-[0.1em]">{c.label}</span>
                       <span className="text-[13px] font-medium text-muted-foreground">{c.hint}</span>
@@ -145,7 +159,7 @@ export default function RunEditor() {
                 <button
                   type="button"
                   onClick={() => removeRow(i)}
-                  className="justify-self-end size-11 rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground sm:self-center"
+                  className="hidden size-11 rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground sm:block sm:self-center"
                   aria-label={`Remove row ${i + 1}`}
                 >
                   ✕
@@ -213,18 +227,31 @@ export default function RunEditor() {
               <p className="text-[15px] leading-6 text-muted-foreground">{hint}</p>
             </div>
           ))}
-          <p className="rounded-lg bg-card px-4 py-4 text-center text-lg">
-            Risking a <strong>{run.worst}</strong> of pain for a <strong>{run.upside}</strong> of upside.
-          </p>
+          <div className="rounded-lg bg-card p-5">
+            <div className="grid grid-cols-2 divide-x divide-border text-center">
+              <div>
+                <p className="text-[42px] leading-none font-semibold tabular-nums">{run.worst}</p>
+                <p className="pt-2 text-[13px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Pain</p>
+              </div>
+              <div>
+                <p className="text-[42px] leading-none font-semibold tabular-nums text-primary">{run.upside}</p>
+                <p className="pt-2 text-[13px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Upside</p>
+              </div>
+            </div>
+            <p className="pt-4 text-center text-base leading-[1.6]">
+              Risking {article(run.worst)} <strong>{run.worst}</strong> of pain for {article(run.upside)} <strong>{run.upside}</strong> of upside.
+            </p>
+          </div>
           <div className="space-y-2">
             <Label htmlFor="step" className="text-[13px] font-bold uppercase tracking-[0.1em]">Smallest first step</Label>
             <Input id="step" value={run.firstStep} onChange={(e) => update({ firstStep: e.target.value })} />
             <Label htmlFor="when" className="text-[13px] font-bold uppercase tracking-[0.1em] pt-2">When</Label>
             <Input id="when" placeholder="Tomorrow 9am" value={run.firstStepWhen} onChange={(e) => update({ firstStepWhen: e.target.value })} />
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={copy}>{copied ? "Copied" : "Copy Markdown"}</Button>
-            <Button variant="outline" onClick={download}>Download .md</Button>
+          <p className="text-[13px] font-bold uppercase tracking-[0.1em]">Save as Markdown</p>
+          <div className="-mt-4 grid grid-cols-2 gap-2 sm:flex">
+            <Button variant="outline" onClick={copy}>{copied ? "Copied" : "Copy"}</Button>
+            <Button variant="outline" onClick={download}>Download</Button>
           </div>
           <button
             type="button"

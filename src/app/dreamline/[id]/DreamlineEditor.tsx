@@ -27,7 +27,7 @@ import {
   type Dreamline,
   type Kind,
 } from "@/lib/dreamlines";
-import { fmtDate } from "@/lib/runs";
+import { fmtDate, fmtShort } from "@/lib/runs";
 
 const STEPS = ["Dreams", "Pick 4", "Cost", "Steps"] as const;
 const STEP_LABELS = ["Now", "Tomorrow", "Day after"] as const;
@@ -36,6 +36,16 @@ const heading = "text-[21px] leading-tight font-semibold sm:text-2xl";
 const help = "text-base leading-[1.6] text-muted-foreground";
 const pill = (on: boolean) =>
   `min-h-11 rounded-full border px-4 text-[15px] font-semibold ${on ? "bg-primary text-primary-foreground border-primary" : "bg-card border-input text-foreground"}`;
+
+// A whole-currency amount field with a fixed $ in front.
+function MoneyInput(props: { id: string; value: string; onChange: (v: string) => void; className?: string }) {
+  return (
+    <div className={`relative ${props.className ?? ""}`}>
+      <span aria-hidden className="pointer-events-none absolute inset-y-0 left-5 flex items-center text-muted-foreground">$</span>
+      <Input id={props.id} inputMode="decimal" placeholder="0" className="pl-9 tabular-nums" value={props.value} onChange={(e) => props.onChange(e.target.value.replace(/\$/g, ""))} />
+    </div>
+  );
+}
 
 export default function DreamlineEditor() {
   const { id } = useParams<{ id: string }>();
@@ -99,7 +109,7 @@ export default function DreamlineEditor() {
     <div className="space-y-6">
       <nav className="flex items-center justify-between text-sm">
         <Link href="/" className="text-[15px] text-primary underline decoration-[#87CEFF] underline-offset-[3px]">Home</Link>
-        <span className="text-[13px] text-muted-foreground">Saved · revisit {fmtDate(revisitDate(dl))}</span>
+        <span className="text-[13px] text-muted-foreground">Saved · revisit {fmtShort(revisitDate(dl))}</span>
       </nav>
 
       <ol className="grid grid-cols-4 gap-2" aria-label="Steps">
@@ -245,20 +255,21 @@ export default function DreamlineEditor() {
           {picks.map(({ kind, index, dream }) => (
             <div key={`${kind}-${index}`} className="space-y-2 rounded-lg bg-card p-4">
               <Label htmlFor={`cost-${kind}-${index}`} className="block font-semibold">{name(kind, dream)}</Label>
-              <div className="flex flex-wrap items-center gap-2">
-                <Input
-                  id={`cost-${kind}-${index}`}
-                  inputMode="decimal"
-                  placeholder="0"
-                  className="w-36"
-                  value={dream.cost}
-                  onChange={(e) => setDream(kind, index, { cost: e.target.value })}
-                />
-                {(["month", "once"] as const).map((c) => (
-                  <button key={c} type="button" className={pill(dream.costType === c)} aria-pressed={dream.costType === c} onClick={() => setDream(kind, index, { costType: c })}>
-                    {c === "month" ? "per month" : "one time"}
-                  </button>
-                ))}
+              <div className="flex items-center gap-2">
+                <MoneyInput id={`cost-${kind}-${index}`} className="min-w-0 flex-1" value={dream.cost} onChange={(v) => setDream(kind, index, { cost: v })} />
+                <div className="flex shrink-0 rounded-full border border-input bg-card p-1" role="group" aria-label="How often">
+                  {(["month", "once"] as const).map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-pressed={dream.costType === c}
+                      onClick={() => setDream(kind, index, { costType: c })}
+                      className={`min-h-10 rounded-full px-3 text-[13px] font-semibold ${dream.costType === c ? "bg-primary text-primary-foreground" : "text-foreground"}`}
+                    >
+                      {c === "month" ? "/month" : "once"}
+                    </button>
+                  ))}
+                </div>
               </div>
               {dream.costType === "once" && dream.cost.trim() && (
                 <p className="text-[15px] leading-6 text-muted-foreground">{money(monthlyCost(dream, dl.months))} a month over {dl.months} months</p>
@@ -267,7 +278,7 @@ export default function DreamlineEditor() {
           ))}
           <div className="space-y-2">
             <Label htmlFor="expenses" className={label}>Your monthly expenses now</Label>
-            <Input id="expenses" inputMode="decimal" placeholder="0" className="w-36" value={dl.expenses} onChange={(e) => update({ expenses: e.target.value })} />
+            <MoneyInput id="expenses" className="w-44" value={dl.expenses} onChange={(v) => update({ expenses: v })} />
           </div>
           <div className="space-y-3 rounded-lg bg-card p-4">
             <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-[15px] leading-6">
@@ -317,9 +328,10 @@ export default function DreamlineEditor() {
               ))}
             </div>
           ))}
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={copy}>{copied ? "Copied" : "Copy Markdown"}</Button>
-            <Button variant="outline" onClick={download}>Download .md</Button>
+          <p className={label}>Save as Markdown</p>
+          <div className="-mt-3 grid grid-cols-2 gap-2 sm:flex">
+            <Button variant="outline" onClick={copy}>{copied ? "Copied" : "Copy"}</Button>
+            <Button variant="outline" onClick={download}>Download</Button>
           </div>
           <button
             type="button"

@@ -11,6 +11,7 @@ export const GROUP_OF: Record<string, string> = {
   "80/20": "Planning",
   "Mini-retirement": "Planning",
   Challenges: "Planning",
+  Skills: "Planning",
   Interview: "Planning",
 };
 

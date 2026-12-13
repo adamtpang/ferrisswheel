@@ -13,6 +13,7 @@ import * as interviews from "@/lib/interviews";
 import * as journal from "@/lib/journal";
 import * as resets from "@/lib/resets";
 import * as runs from "@/lib/runs";
+import * as skills from "@/lib/skills";
 import * as trips from "@/lib/trips";
 import { tool, type ToolKey } from "@/lib/tools";
 
@@ -47,6 +48,10 @@ export function useResets() {
 export function useTrips() {
   const raw = useSyncExternalStore(trips.subscribe, trips.snapshot, trips.serverSnapshot);
   return useMemo(() => (raw === null ? null : trips.parseTrips(raw)), [raw]);
+}
+export function useSkills() {
+  const raw = useSyncExternalStore(skills.subscribe, skills.snapshot, skills.serverSnapshot);
+  return useMemo(() => (raw === null ? null : skills.parsePlans(raw)), [raw]);
 }
 export function useCourses() {
   const raw = useSyncExternalStore(challenges.subscribe, challenges.snapshot, challenges.serverSnapshot);
@@ -336,4 +341,24 @@ export function InterviewPage() {
     router.push(`/interview/${iv.id}`);
   };
   return <ToolPage k="interview" action="New interview" onStart={start} rows={rows} empty="None yet. Redo it every year and compare." />;
+}
+
+export function SkillPage() {
+  const router = useRouter();
+  const list = useSkills();
+  const rows =
+    list?.map((p) => ({
+      id: p.id,
+      href: `/skill/${p.id}`,
+      title: p.skill.trim() || "A new skill",
+      meta: `From ${p.start} · ${p.weeks} weeks`,
+      figure: of(skills.reachedCount(p), skills.CHECKPOINTS),
+      figureLabel: "checkpoints",
+    })) ?? null;
+  const start = () => {
+    const p = skills.newPlan();
+    skills.savePlan(p);
+    router.push(`/skill/${p.id}`);
+  };
+  return <ToolPage k="skill" action="New skill plan" onStart={start} rows={rows} empty="None yet." />;
 }

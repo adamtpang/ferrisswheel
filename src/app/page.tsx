@@ -6,6 +6,7 @@ import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import * as audits from "@/lib/audits";
 import * as dreams from "@/lib/dreamlines";
+import * as journal from "@/lib/journal";
 import { fmtMonth, fmtShort, newRun, parseRuns, revisitDate, saveRun, serverSnapshot, snapshot, subscribe } from "@/lib/runs";
 
 type Row = { id: string; href: string; title: string; meta: string; figure: ReactNode; figureLabel: string };
@@ -53,6 +54,8 @@ export default function Home() {
   const rawDreams = useSyncExternalStore(dreams.subscribe, dreams.snapshot, dreams.serverSnapshot);
   const dreamlines = useMemo(() => (rawDreams === null ? null : dreams.parseDreamlines(rawDreams)), [rawDreams]);
   const rawAudits = useSyncExternalStore(audits.subscribe, audits.snapshot, audits.serverSnapshot);
+  const rawJournal = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
+  const entries = useMemo(() => (rawJournal === null ? null : journal.parseEntries(rawJournal)), [rawJournal]);
   const auditList = useMemo(() => (rawAudits === null ? null : audits.parseAudits(rawAudits)), [rawAudits]);
 
   function start() {
@@ -119,6 +122,21 @@ export default function Home() {
       };
     }) ?? null;
 
+  const streak = entries ? journal.streak(entries) : 0;
+  const journalRows: Row[] | null =
+    entries?.slice(0, 7).map((e) => {
+      const day = journal.parseDay(e.date)!;
+      const parts = [journal.morningDone(e) && "Morning", journal.eveningDone(e) && "Evening"].filter(Boolean);
+      return {
+        id: e.date,
+        href: `/journal/${e.date}`,
+        title: day.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }),
+        meta: parts.join(" · "),
+        figure: `${parts.length}/2`,
+        figureLabel: "done",
+      };
+    }) ?? null;
+
   return (
     <div className="space-y-6">
       <header className="space-y-2 pb-2">
@@ -141,6 +159,15 @@ export default function Home() {
         action="New dreamline"
         onStart={startDreamline}
         past={dreamRows}
+        empty="None yet."
+      />
+
+      <Tool
+        title="Journal"
+        blurb={streak > 1 ? `Five minutes, morning and night. ${streak} days in a row.` : "Five minutes, morning and night."}
+        action="Today's page"
+        onStart={() => router.push(`/journal/${journal.today()}`)}
+        past={journalRows}
         empty="None yet."
       />
 

@@ -6,7 +6,10 @@ A suite of lifestyle design tools from Tim Ferriss's exercises (formerly fearset
 Tool 1: fear-setting (spec: HANDOFF.md, v1 built 2026-11-21). Tool 2: dreamlining with target monthly
 income (4HWW, Definition step), built 2026-12-12 at `/dreamline/[id]`, storage `ferrisswheel-dreamlines-v1`
 (`src/lib/dreamlines.ts`). Tool 3: 80/20 audit (4HWW Pareto chapter), built 2026-12-12 at `/audit/[id]`,
-storage `ferrisswheel-audits-v1` (`src/lib/audits.ts`): list, 80/20 split of good and trouble, more/keep/cut, not-to-do list. Use the book's structure and math only, never its text: the repo is public. Never put Tim's name or branding in the UI beyond the footer credit.
+storage `ferrisswheel-audits-v1` (`src/lib/audits.ts`): list, 80/20 split of good and trouble, more/keep/cut, not-to-do list.
+Tool 4: morning and evening journal (Tools of Titans), built 2026-12-12 at `/journal/[YYYY-MM-DD]`, one page
+per day, storage `ferrisswheel-journal-v1` (`src/lib/journal.ts`), streak on home. Generic name only, never the
+branded journal's name. Use the book's structure and math only, never its text: the repo is public. Never put Tim's name or branding in the UI beyond the footer credit.
 Session name: `🎡 ferrisswheel`.
 
 ## Deployment record (2026-11-21)

@@ -15,7 +15,7 @@ reason to come back, is Tim's own or his core framing, and connects to the tools
 2. **Today's one thing** (4HWW daily two tasks + Titans focus block). Evening or morning: list what
    makes you anxious, two yes/no tests per task, keep at most two, pick one, one long timed block,
    log done or not. Daily, streaks.
-3. **Morning and evening journal** (Titans, Tim's routine). Morning: three gratitudes from four
+3. **Morning and evening journal** (BUILT 2026-12-12, `/journal/[date]`; monthly review not built yet) (Titans, Tim's routine). Morning: three gratitudes from four
    prompts, three things that would make today great. Evening: three good things, three to do
    better. Monthly review. Generic name only, the branded journal belongs to someone else.
 4. **Mentor self-interview** (Tribe of Mentors, the 11 questions). Answer at least 3 to 5 of Tim's

@@ -3,8 +3,9 @@
 # CLAUDE.md - ferrisswheel
 
 A suite of lifestyle design tools from Tim Ferriss's exercises (formerly fearset, renamed 2026-12-12).
-Tool 1: fear-setting (spec: HANDOFF.md, v1 built 2026-11-21). Tool 2, next: dreamlining with target
-monthly income (4HWW, Definition step). Never put Tim's name or branding in the UI beyond the footer credit.
+Tool 1: fear-setting (spec: HANDOFF.md, v1 built 2026-11-21). Tool 2: dreamlining with target monthly
+income (4HWW, Definition step), built 2026-12-12 at `/dreamline/[id]`, storage `ferrisswheel-dreamlines-v1`
+(`src/lib/dreamlines.ts`). Use the book's structure and math only, never its text: the repo is public. Never put Tim's name or branding in the UI beyond the footer credit.
 Session name: `🎡 ferrisswheel`.
 
 ## Deployment record (2026-11-21)
@@ -25,7 +26,8 @@ Session name: `🎡 ferrisswheel`.
   (base-nova, Base UI primitives) with button, input, textarea, slider and label.
 - Storage: localStorage key `fearset-runs-v1` only (`src/lib/runs.ts`). No backend, no accounts, no analytics.
   Fear-setting content must never leave the device. Do not add PostHog or any tracker without Adam's say-so.
-- Pages: `/` (history and new run), `/run/[id]` (the four steps in `RunEditor.tsx`, behind Suspense).
+- Pages: `/` (both tools and their history), `/run/[id]` (fear-setting, `RunEditor.tsx`), `/dreamline/[id]`
+  (dreamlining: Dreams, Pick 4, Cost, Steps in `DreamlineEditor.tsx`). Both editors sit behind Suspense.
 - Checks before pushing to main: `npm run lint`, `npm run build`.
 - Deploy: Vercel project `ferrisswheel`, production builds from `main` only. No preview builds.
 - UI copy: minimal text, no em dashes.

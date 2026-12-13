@@ -10,6 +10,7 @@ import * as dreams from "@/lib/dreamlines";
 import * as filters from "@/lib/filters";
 import * as focus from "@/lib/focus";
 import * as interviews from "@/lib/interviews";
+import * as jar from "@/lib/jar";
 import * as journal from "@/lib/journal";
 import * as resets from "@/lib/resets";
 import * as runs from "@/lib/runs";
@@ -60,6 +61,10 @@ export function useCourses() {
 export function useJournal() {
   const raw = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
   return useMemo(() => (raw === null ? null : journal.parseEntries(raw)), [raw]);
+}
+export function useJar() {
+  const raw = useSyncExternalStore(jar.subscribe, jar.snapshot, jar.serverSnapshot);
+  return useMemo(() => (raw === null ? null : jar.parseNotes(raw)), [raw]);
 }
 export function useInterviews() {
   const raw = useSyncExternalStore(interviews.subscribe, interviews.snapshot, interviews.serverSnapshot);

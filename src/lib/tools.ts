@@ -8,7 +8,7 @@ export const GROUPS: { key: GroupKey; label: string; blurb: string }[] = [
   { key: "plan", label: "Planning", blurb: "Step back and design the next stretch." },
 ];
 
-export type ToolKey = "fear" | "dream" | "audit" | "focus" | "filter" | "reset" | "trip" | "challenge" | "skill" | "journal" | "interview";
+export type ToolKey = "fear" | "dream" | "audit" | "focus" | "filter" | "reset" | "trip" | "challenge" | "skill" | "journal" | "jar" | "interview";
 
 export const TOOLS: {
   key: ToolKey;
@@ -27,6 +27,7 @@ export const TOOLS: {
 }[] = [
   { key: "focus", group: "daily", href: "/focus", nav: "One thing", title: "Today's one thing", blurb: "Pick what would make today a success, then give it one focused block.", back: "All plans", when: "Daily", also: [] },
   { key: "journal", group: "daily", href: "/journal", nav: "Journal", title: "Journal", blurb: "Five minutes, morning and night.", back: "All days", when: "Daily", also: [] },
+  { key: "jar", group: "daily", href: "/jar", nav: "Jar", title: "Good things jar", blurb: "Drop in a note when something good happens. Pull one out on a bad day.", back: "Good things jar", when: "Whenever something good happens", also: [] },
   { key: "fear", group: "stuck", href: "/fear-setting", nav: "Fear-setting", title: "Fear-setting", blurb: "Define your fears instead of your goals.", back: "All fear-settings", when: "Every 3 months", also: ["/run"] },
   { key: "filter", group: "stuck", href: "/filter", nav: "Yes / no", title: "Yes / no filter", blurb: "Run a request through five quick tests before you agree to it.", back: "All requests", when: "Whenever asked", also: [] },
   { key: "reset", group: "stuck", href: "/reset", nav: "Reset", title: "Overwhelm reset", blurb: "When it is all too much: body first, empty your head, sort it, pick one thing.", back: "All resets", when: "When it is too much", also: [] },

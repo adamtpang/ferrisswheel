@@ -8,7 +8,7 @@ const dmSans = DM_Sans({ variable: "--font-sans", subsets: ["latin"], axes: ["op
 
 export const metadata: Metadata = {
   title: "ferrisswheel",
-  description: "Eleven lifestyle design exercises: fear-setting, dreamlining, an 80/20 audit, today's one thing, a yes / no filter, an overwhelm reset, a mini-retirement planner, comfort challenges, a skill planner, a daily journal and a self-interview. Private: everything saves to your device only.",
+  description: "Twelve lifestyle design exercises: fear-setting, dreamlining, an 80/20 audit, today's one thing, a yes / no filter, an overwhelm reset, a mini-retirement planner, comfort challenges, a skill planner, a daily journal, a good things jar and a self-interview. Private: everything saves to your device only.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fbf9f9" };

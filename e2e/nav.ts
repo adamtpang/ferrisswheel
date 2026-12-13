@@ -4,6 +4,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 export const GROUP_OF: Record<string, string> = {
   "One thing": "Daily",
   Journal: "Daily",
+  Jar: "Daily",
   "Fear-setting": "When stuck",
   "Yes / no": "When stuck",
   Reset: "When stuck",

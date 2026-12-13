@@ -30,7 +30,7 @@ reason to come back, is Tim's own or his core framing, and connects to the tools
    at a time, private log of tries and nerves. About six weeks.
 9. **Skill planner + learning-curve forecast** (BUILT 2026-12-13, `/skill/[id]`) (4-Hour Chef). Break a skill down, pick the few
    high-yield pieces, order them, add a stake; days / 8 milestones so the dip is expected.
-10. **Awesome jar** (Titans, Tim's own). Drop a note when something good happens, pull a random
+10. **Awesome jar** (BUILT 2026-12-13 as the good things jar, `/jar`) (Titans, Tim's own). Drop a note when something good happens, pull a random
     one on a bad day.
 
 Smaller, could fold into others: batching calculator (4HWW), product idea scorer with minimum

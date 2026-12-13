@@ -13,6 +13,7 @@ const PILLS: [string, string, string][] = [
   ["Challenges", "/challenge", "Comfort challenges"],
   ["Skills", "/skill", "Skill planner"],
   ["Journal", "/journal", "Journal"],
+  ["Jar", "/jar", "Good things jar"],
   ["Interview", "/interview", "Self-interview"],
 ];
 
@@ -25,7 +26,7 @@ test("overview and glass nav bar reach every tool", async ({ page, baseURL }) =>
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design the life you want, one exercise at a time.");
   await expect(nav.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
   const cards = page.getByRole("region", { name: "The tools" }).getByRole("link");
-  await expect(cards).toHaveCount(11);
+  await expect(cards).toHaveCount(12);
   for (const group of ["Daily", "When stuck", "Planning"]) await expect(page.getByRole("heading", { level: 2, name: group })).toBeVisible();
   // The bar shows the groups, not every tool, until one is opened.
   await expect(nav.getByRole("link")).toHaveCount(1);

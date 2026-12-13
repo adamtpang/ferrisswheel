@@ -28,6 +28,9 @@ log tries with nerves before and after (0 to 10) and a note, done or skip, nerve
 Tool 11: skill planner (4-Hour Chef: break down, pick the few key pieces, order, stake, learning curve), built 2026-12-13
 at `/skill/[id]`, storage `ferrisswheel-skills-v1` (`src/lib/skills.ts`): pieces with up to 3 starred as key, practice order,
 a stake and who checks (never sent), eight checkpoints spread over the weeks, each on one key piece, the middle three marked as the dip.
+Tool 12: good things jar (Tools of Titans, generic name only), built 2026-12-13 at `/jar` (one jar per device, no editor route),
+storage `ferrisswheel-jar-v1` (`src/lib/jar.ts`): drop in a note, pull one out at random (never the same twice in a row),
+see and remove notes, export. In the Daily group.
 Tool 5: self-interview (Tribe of Mentors' 11 questions, paraphrased, never quoted), built 2026-12-12 at
 `/interview/[id]`, storage `ferrisswheel-interviews-v1` (`src/lib/interviews.ts`), yearly, review compares with the
 previous interview. Use the book's structure and math only, never its text: the repo is public. Never put Tim's name or branding in the UI beyond the footer credit.
@@ -52,7 +55,7 @@ Session name: `🎡 ferrisswheel`.
 - Storage: localStorage key `fearset-runs-v1` only (`src/lib/runs.ts`). No backend, no accounts, no analytics.
   Fear-setting content must never leave the device. Do not add PostHog or any tracker without Adam's say-so.
 - Pages: `/` is the overview (what the site is, one card per tool). Each tool has its own page listing what is
-  saved (`/fear-setting`, `/dreamline`, `/audit`, `/focus`, `/filter`, `/reset`, `/trip`, `/challenge`, `/skill`, `/journal`, `/interview`, all in `src/components/tool-pages.tsx`),
+  saved (`/fear-setting`, `/dreamline`, `/audit`, `/focus`, `/filter`, `/reset`, `/trip`, `/challenge`, `/skill`, `/journal`, `/jar`, `/interview`, all in `src/components/tool-pages.tsx`),
   and its editor (`/run/[id]`, `/dreamline/[id]`, `/audit/[id]`, `/focus/[date]`, `/filter/[id]`, `/reset/[id]`, `/trip/[id]`, `/challenge/[id]`, `/skill/[id]`, `/journal/[date]`, `/interview/[id]`).
   The glass pill nav bar (`src/components/ToolNav.tsx`, `.glass` in globals.css) is fed by `src/lib/tools.ts`;
   add a new tool there first, with its group. Tools are grouped (Daily, When stuck, Planning, `GROUPS`): the top row

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useAudits, useCourses, useDreamlines, useInterviews, useJournal, usePlans, useRequests, useResets, useRuns, useTrips } from "@/components/tool-pages";
 import { streak } from "@/lib/journal";
-import { TOOLS, type ToolKey } from "@/lib/tools";
+import { GROUPS, toolsIn, type ToolKey } from "@/lib/tools";
 
 const FACTS = [
   ["Private", "Everything stays in this browser. No account, no tracking."],
@@ -48,29 +48,37 @@ export default function Overview() {
         </p>
       </header>
 
-      <section aria-label="The tools" className="space-y-3">
-        <ol className="grid gap-3 sm:grid-cols-2">
-          {TOOLS.map((t) => (
-            <li key={t.key}>
-              <Link
-                href={t.href}
-                className="group flex h-full flex-col gap-3 rounded-lg bg-card p-5 transition-[transform,box-shadow] duration-200 hover:shadow-[0_10px_30px_-14px_rgb(0_21_35/0.25)] active:scale-[0.985] motion-reduce:transition-none"
-              >
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="text-caption font-bold uppercase tracking-label text-muted-foreground">{t.when}</span>
-                  {status[t.key] && <span className="text-caption font-semibold text-primary">{status[t.key]}</span>}
-                </div>
-                <div className="space-y-1">
-                  <h2 className="text-title font-semibold">{t.title}</h2>
-                  <p className="text-body text-muted-foreground">{t.blurb}</p>
-                </div>
-                <span className="mt-auto text-meta font-semibold text-primary">
-                  Open <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+      <section aria-label="The tools" className="space-y-10">
+        {GROUPS.map((g) => (
+          <div key={g.key} className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <h2 className="text-section font-semibold">{g.label}</h2>
+              <p className="text-meta text-muted-foreground">{g.blurb}</p>
+            </div>
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {toolsIn(g.key).map((t) => (
+                <li key={t.key}>
+                  <Link
+                    href={t.href}
+                    className="group flex h-full flex-col gap-3 rounded-lg bg-card p-5 transition-[transform,box-shadow] duration-200 hover:shadow-[0_10px_30px_-14px_rgb(0_21_35/0.25)] active:scale-[0.985] motion-reduce:transition-none"
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="text-caption font-bold uppercase tracking-label text-muted-foreground">{t.when}</span>
+                      {status[t.key] && <span className="text-caption font-semibold text-primary">{status[t.key]}</span>}
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-title font-semibold">{t.title}</h3>
+                      <p className="text-body text-muted-foreground">{t.blurb}</p>
+                    </div>
+                    <span className="mt-auto text-meta font-semibold text-primary">
+                      Open <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </section>
 
       <section aria-label="How it works" className="grid gap-6 border-t border-border pt-8 sm:grid-cols-3">

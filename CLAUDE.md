@@ -52,7 +52,8 @@ Session name: `🎡 ferrisswheel`.
   saved (`/fear-setting`, `/dreamline`, `/audit`, `/focus`, `/filter`, `/reset`, `/trip`, `/challenge`, `/journal`, `/interview`, all in `src/components/tool-pages.tsx`),
   and its editor (`/run/[id]`, `/dreamline/[id]`, `/audit/[id]`, `/focus/[date]`, `/filter/[id]`, `/reset/[id]`, `/trip/[id]`, `/challenge/[id]`, `/journal/[date]`, `/interview/[id]`).
   The glass pill nav bar (`src/components/ToolNav.tsx`, `.glass` in globals.css) is fed by `src/lib/tools.ts`;
-  add a new tool there first. Editors sit behind Suspense, and so does the nav (it reads the URL).
+  add a new tool there first, with its group. Tools are grouped (Daily, When stuck, Planning, `GROUPS`): the top row
+  is Overview plus the groups, and the open group's tools show in a smaller row under it. The overview groups cards the same way. Editors sit behind Suspense, and so does the nav (it reads the URL).
 - Checks before pushing to main: `npm run lint`, then `npm run test:e2e` (builds, then runs both tools end
   to end on phone and desktop in installed Microsoft Edge, including export, reload, delete, and a check
   that nothing typed leaves the device). Tests live in `e2e/`. After a deploy, check production with

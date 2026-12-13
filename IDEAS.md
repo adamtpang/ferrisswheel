@@ -20,7 +20,7 @@ reason to come back, is Tim's own or his core framing, and connects to the tools
    better. Monthly review. Generic name only, the branded journal belongs to someone else.
 4. **Mentor self-interview** (BUILT 2026-12-12, `/interview/[id]`) (Tribe of Mentors, the 11 questions). Answer at least 3 to 5 of Tim's
    questions for yourself, redo yearly, see last year's answers side by side.
-5. **Yes / no filter** (Tribe: Tim Urban, Esther Dyson, Derek Sivers, Turia Pitt, Jerzy Gregorek).
+5. **Yes / no filter** (BUILT 2026-12-12, `/filter/[id]`) (Tribe: Tim Urban, Esther Dyson, Derek Sivers, Turia Pitt, Jerzy Gregorek).
    Describe the request, run five quick tests, get a verdict, keep a log of what you declined.
 6. **Overwhelm reset** (Tribe, the overwhelm answers combined). Body checks, boundary check, brain
    dump, tag what matters and what you can act on now, name what to drop, one focus sentence.

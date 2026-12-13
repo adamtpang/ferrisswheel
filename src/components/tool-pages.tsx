@@ -6,6 +6,7 @@ import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import * as audits from "@/lib/audits";
 import * as dreams from "@/lib/dreamlines";
+import * as filters from "@/lib/filters";
 import * as focus from "@/lib/focus";
 import * as interviews from "@/lib/interviews";
 import * as journal from "@/lib/journal";
@@ -31,6 +32,10 @@ export function useAudits() {
 export function usePlans() {
   const raw = useSyncExternalStore(focus.subscribe, focus.snapshot, focus.serverSnapshot);
   return useMemo(() => (raw === null ? null : focus.parsePlans(raw)), [raw]);
+}
+export function useRequests() {
+  const raw = useSyncExternalStore(filters.subscribe, filters.snapshot, filters.serverSnapshot);
+  return useMemo(() => (raw === null ? null : filters.parseRequests(raw)), [raw]);
 }
 export function useJournal() {
   const raw = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
@@ -179,6 +184,31 @@ export function FocusPage() {
       };
     }) ?? null;
   return <ToolPage k="focus" action="Plan today" onStart={() => router.push(`/focus/${focus.today()}`)} rows={rows} empty="None yet." />;
+}
+
+export function FilterPage() {
+  const router = useRouter();
+  const list = useRequests();
+  const no = list ? filters.declined(list).length : 0;
+  const rows =
+    list?.map((r) => {
+      const v = filters.verdict(r);
+      return {
+        id: r.id,
+        href: `/filter/${r.id}`,
+        title: r.what.trim() || "Untitled request",
+        meta: `${fmtShort(r.createdAt)}${r.who.trim() ? ` · ${r.who.trim()}` : ""}`,
+        figure: r.decision ? (r.decision === "yes" ? "Yes" : "No") : v ? filters.VERDICTS[v].title : `${filters.answered(r)}/5`,
+        figureLabel: r.decision ? "decided" : v ? "verdict" : "tests",
+      };
+    }) ?? null;
+  const start = () => {
+    const r = filters.newRequest();
+    filters.saveRequest(r);
+    router.push(`/filter/${r.id}`);
+  };
+  const blurb = no > 0 ? `${tool("filter").blurb} ${no} declined so far.` : undefined;
+  return <ToolPage k="filter" blurb={blurb} action="New request" onStart={start} rows={rows} empty="None yet. Run the next request you get through it." />;
 }
 
 export function JournalPage() {

@@ -13,6 +13,9 @@ branded journal's name.
 Tool 6: today's one thing (4HWW elimination: at most two key tasks, then one focused block), built 2026-12-12 at
 `/focus/[YYYY-MM-DD]`, storage `ferrisswheel-focus-v1` (`src/lib/focus.ts`): List, Pick, Focus with a timer that
 stores its end time, so it survives reloads. Reuses the journal's day helpers.
+Tool 7: yes / no filter (Tribe of Mentors, several guests' tests, paraphrased), built 2026-12-12 at `/filter/[id]`,
+storage `ferrisswheel-filters-v1` (`src/lib/filters.ts`): five yes/no tests, the gut test decides alone, verdict
+Yes / Sleep on it / No, record the decision and how you'll say no (never sent), count of declined requests.
 Tool 5: self-interview (Tribe of Mentors' 11 questions, paraphrased, never quoted), built 2026-12-12 at
 `/interview/[id]`, storage `ferrisswheel-interviews-v1` (`src/lib/interviews.ts`), yearly, review compares with the
 previous interview. Use the book's structure and math only, never its text: the repo is public. Never put Tim's name or branding in the UI beyond the footer credit.
@@ -37,8 +40,8 @@ Session name: `🎡 ferrisswheel`.
 - Storage: localStorage key `fearset-runs-v1` only (`src/lib/runs.ts`). No backend, no accounts, no analytics.
   Fear-setting content must never leave the device. Do not add PostHog or any tracker without Adam's say-so.
 - Pages: `/` is the overview (what the site is, one card per tool). Each tool has its own page listing what is
-  saved (`/fear-setting`, `/dreamline`, `/audit`, `/focus`, `/journal`, `/interview`, all in `src/components/tool-pages.tsx`),
-  and its editor (`/run/[id]`, `/dreamline/[id]`, `/audit/[id]`, `/focus/[date]`, `/journal/[date]`, `/interview/[id]`).
+  saved (`/fear-setting`, `/dreamline`, `/audit`, `/focus`, `/filter`, `/journal`, `/interview`, all in `src/components/tool-pages.tsx`),
+  and its editor (`/run/[id]`, `/dreamline/[id]`, `/audit/[id]`, `/focus/[date]`, `/filter/[id]`, `/journal/[date]`, `/interview/[id]`).
   The glass pill nav bar (`src/components/ToolNav.tsx`, `.glass` in globals.css) is fed by `src/lib/tools.ts`;
   add a new tool there first. Editors sit behind Suspense, and so does the nav (it reads the URL).
 - Checks before pushing to main: `npm run lint`, then `npm run test:e2e` (builds, then runs both tools end

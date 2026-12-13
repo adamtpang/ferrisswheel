@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { openTool } from "./nav";
 import { watchRequests } from "./privacy";
 
 test("self-interview works end to end, compares with last year, and stays on the device", async ({ page, baseURL }) => {
   const net = watchRequests(page);
 
   // Last year's interview is already on the device.
-  await page.goto("/");
+  await openTool(page, "Interview", "/interview");
   await expect(page.getByText("None yet. Redo it every year and compare.")).toBeVisible();
   await page.evaluate(() => {
     const t = new Date();
@@ -63,7 +64,7 @@ test("self-interview works end to end, compares with last year, and stays on the
   await page.reload();
   await page.getByRole("button", { name: "Question 4, answered" }).click();
   await expect(page.getByLabel("giant billboard")).toHaveValue("Go outside");
-  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: "All interviews" }).click();
   const year = new Date().getFullYear();
   const row = page.getByRole("link", { name: new RegExp(`^${year} self-interview`) });
   await expect(row).toContainText("4 of 11");
@@ -71,7 +72,7 @@ test("self-interview works end to end, compares with last year, and stays on the
   await page.getByRole("button", { name: "Review" }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Delete interview" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/interview$/);
   await expect(page.getByRole("link", { name: /self-interview/ })).toHaveCount(1);
 
   expect(net.offsite(baseURL!)).toEqual([]);

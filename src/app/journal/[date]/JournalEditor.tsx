@@ -78,7 +78,7 @@ export default function JournalEditor() {
     return (
       <div className="space-y-4">
         <p>That is not a date.</p>
-        <Link className="underline" href="/">Back</Link>
+        <Link className="underline" href="/journal">Back</Link>
       </div>
     );
 
@@ -100,7 +100,7 @@ export default function JournalEditor() {
   return (
     <div className="space-y-6" data-day={date}>
       <nav className="flex items-center justify-between text-sm">
-        <Link href="/" className={navLink}>Home</Link>
+        <Link href="/journal" className={navLink}>All days</Link>
         <span className="text-caption text-muted-foreground">{hasContent(entry) ? "Saved" : "Nothing written yet"}</span>
       </nav>
 
@@ -164,7 +164,7 @@ export default function JournalEditor() {
             onClick={() => {
               if (window.confirm("Delete this day's page from this device?")) {
                 deleteEntry(date);
-                router.push("/");
+                router.push("/journal");
               }
             }}
           >
@@ -175,7 +175,7 @@ export default function JournalEditor() {
 
       <div className="flex justify-between pt-2">
         <Button variant="ghost" disabled={part === 0} onClick={() => setPart(0)}>Back</Button>
-        {part === 0 ? <Button onClick={() => setPart(1)}>Next</Button> : <Button onClick={() => router.push("/")}>Done</Button>}
+        {part === 0 ? <Button onClick={() => setPart(1)}>Next</Button> : <Button onClick={() => router.push("/journal")}>Done</Button>}
       </div>
     </div>
   );

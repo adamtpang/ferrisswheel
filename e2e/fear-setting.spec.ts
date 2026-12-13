@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { openTool } from "./nav";
 import { watchRequests } from "./privacy";
 
 test("fear-setting works end to end and stays on the device", async ({ page, baseURL }) => {
   const net = watchRequests(page);
-  await page.goto("/");
+  await openTool(page, "Fear-setting", "/fear-setting");
   await expect(page.getByText("None yet. Redo it every 3 months.")).toBeVisible();
 
   // Start a run.
@@ -66,7 +67,7 @@ test("fear-setting works end to end and stays on the device", async ({ page, bas
   await expect(page.locator("#fear-1-define")).toHaveValue("Nobody comes");
 
   // Shows on the home page.
-  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: "All fear-settings" }).click();
   const row = page.getByRole("link", { name: /What if I open a bakery\?/ });
   await expect(row).toBeVisible();
   await expect(row).toContainText("3 vs 8");
@@ -76,7 +77,7 @@ test("fear-setting works end to end and stays on the device", async ({ page, bas
   await page.getByRole("button", { name: "Result" }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Delete run" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/fear-setting$/);
   await expect(page.getByText("None yet. Redo it every 3 months.")).toBeVisible();
 
   // Nothing typed ever left the device.

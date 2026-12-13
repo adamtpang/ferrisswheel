@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { openTool } from "./nav";
 import { watchRequests } from "./privacy";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -11,7 +12,7 @@ test("journal works end to end and stays on the device", async ({ page, baseURL 
   const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
 
   // Yesterday already has a page, so writing today makes a 2-day streak.
-  await page.goto("/");
+  await openTool(page, "Journal", "/journal");
   await page.evaluate((date) => {
     const t = new Date().toISOString();
     const blank = ["", "", ""];
@@ -40,7 +41,7 @@ test("journal works end to end and stays on the device", async ({ page, baseURL 
   await expect(page.getByRole("textbox", { name: "What would make today great 1", exact: true })).toBeFocused();
   await page.getByRole("textbox", { name: "What would make today great 1", exact: true }).fill("Ship the audit tool");
   await page.getByRole("textbox", { name: "Today I am", exact: true }).fill("Calm and focused");
-  await expect(page.getByText("Saved")).toBeVisible();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
 
   // Evening.
   await page.getByRole("button", { name: "Next" }).click();
@@ -73,7 +74,7 @@ test("journal works end to end and stays on the device", async ({ page, baseURL 
   await expect(page.getByRole("textbox", { name: "I am grateful for 2", exact: true })).toBeFocused();
 
   // Home shows the streak and both days, then delete today.
-  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: "All days" }).click();
   await expect(page.getByText("Five minutes, morning and night. 2 days in a row.")).toBeVisible();
   const rows = page.getByRole("link", { name: /done$/ });
   await expect(rows).toHaveCount(2);
@@ -81,7 +82,7 @@ test("journal works end to end and stays on the device", async ({ page, baseURL 
   await rows.first().click();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Delete this page" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/journal$/);
   await expect(page.getByRole("link", { name: /done$/ })).toHaveCount(1);
 
   // A bad date is handled.

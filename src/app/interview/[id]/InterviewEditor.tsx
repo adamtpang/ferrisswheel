@@ -39,7 +39,7 @@ export default function InterviewEditor() {
     return (
       <div className="space-y-4">
         <p>This interview is not on this device.</p>
-        <Link className="underline" href="/">Back</Link>
+        <Link className="underline" href="/interview">Back</Link>
       </div>
     );
 
@@ -67,7 +67,7 @@ export default function InterviewEditor() {
   return (
     <div className="space-y-6">
       <nav className="flex items-center justify-between text-sm">
-        <Link href="/" className="text-meta text-primary underline decoration-sky underline-offset-[3px]">Home</Link>
+        <Link href="/interview" className="text-meta text-primary underline decoration-sky underline-offset-[3px]">All interviews</Link>
         <span className="text-caption text-muted-foreground">Saved · redo {fmtShort(revisitDate(iv))}</span>
       </nav>
 
@@ -154,7 +154,7 @@ export default function InterviewEditor() {
             onClick={() => {
               if (window.confirm("Delete this interview from this device?")) {
                 deleteInterview(iv.id);
-                router.push("/");
+                router.push("/interview");
               }
             }}
           >
@@ -168,7 +168,7 @@ export default function InterviewEditor() {
         {step < REVIEW ? (
           <Button onClick={() => go(step + 1)}>{iv.answers[step]?.trim() ? "Next" : "Skip"}</Button>
         ) : (
-          <Button onClick={() => router.push("/")}>Done</Button>
+          <Button onClick={() => router.push("/interview")}>Done</Button>
         )}
       </div>
     </div>

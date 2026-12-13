@@ -88,7 +88,7 @@ export default function AuditEditor() {
     return (
       <div className="space-y-4">
         <p>This audit is not on this device.</p>
-        <Link className="underline" href="/">Back</Link>
+        <Link className="underline" href="/audit">Back</Link>
       </div>
     );
 
@@ -142,7 +142,7 @@ export default function AuditEditor() {
   return (
     <div className="space-y-6">
       <nav className="flex items-center justify-between text-sm">
-        <Link href="/" className="text-meta text-primary underline decoration-sky underline-offset-[3px]">Home</Link>
+        <Link href="/audit" className="text-meta text-primary underline decoration-sky underline-offset-[3px]">All audits</Link>
         <span className="text-caption text-muted-foreground">Saved · redo {fmtShort(revisitDate(audit))}</span>
       </nav>
 
@@ -348,7 +348,7 @@ export default function AuditEditor() {
             onClick={() => {
               if (window.confirm("Delete this audit from this device?")) {
                 deleteAudit(audit.id);
-                router.push("/");
+                router.push("/audit");
               }
             }}
           >
@@ -359,7 +359,7 @@ export default function AuditEditor() {
 
       <div className="flex justify-between pt-2">
         <Button variant="ghost" disabled={step === 0} onClick={() => go(step - 1)}>Back</Button>
-        {step < STEPS.length - 1 ? <Button onClick={() => go(step + 1)}>Next</Button> : <Button onClick={() => router.push("/")}>Done</Button>}
+        {step < STEPS.length - 1 ? <Button onClick={() => go(step + 1)}>Next</Button> : <Button onClick={() => router.push("/audit")}>Done</Button>}
       </div>
     </div>
   );

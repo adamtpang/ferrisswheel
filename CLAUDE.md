@@ -33,8 +33,11 @@ Session name: `🎡 ferrisswheel`.
   (base-nova, Base UI primitives) with button, input, textarea, slider and label.
 - Storage: localStorage key `fearset-runs-v1` only (`src/lib/runs.ts`). No backend, no accounts, no analytics.
   Fear-setting content must never leave the device. Do not add PostHog or any tracker without Adam's say-so.
-- Pages: `/` (both tools and their history), `/run/[id]` (fear-setting, `RunEditor.tsx`), `/dreamline/[id]`
-  (dreamlining: Dreams, Pick 4, Cost, Steps in `DreamlineEditor.tsx`). Both editors sit behind Suspense.
+- Pages: `/` is the overview (what the site is, one card per tool). Each tool has its own page listing what is
+  saved (`/fear-setting`, `/dreamline`, `/audit`, `/journal`, `/interview`, all in `src/components/tool-pages.tsx`),
+  and its editor (`/run/[id]`, `/dreamline/[id]`, `/audit/[id]`, `/journal/[date]`, `/interview/[id]`).
+  The glass pill nav bar (`src/components/ToolNav.tsx`, `.glass` in globals.css) is fed by `src/lib/tools.ts`;
+  add a new tool there first. Editors sit behind Suspense, and so does the nav (it reads the URL).
 - Checks before pushing to main: `npm run lint`, then `npm run test:e2e` (builds, then runs both tools end
   to end on phone and desktop in installed Microsoft Edge, including export, reload, delete, and a check
   that nothing typed leaves the device). Tests live in `e2e/`. After a deploy, check production with

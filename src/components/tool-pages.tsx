@@ -1,0 +1,206 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import * as audits from "@/lib/audits";
+import * as dreams from "@/lib/dreamlines";
+import * as interviews from "@/lib/interviews";
+import * as journal from "@/lib/journal";
+import * as runs from "@/lib/runs";
+import { tool, type ToolKey } from "@/lib/tools";
+
+type Row = { id: string; href: string; title: string; meta: string; figure: ReactNode; figureLabel: string };
+const { fmtMonth, fmtShort } = runs;
+
+// Each store is localStorage behind useSyncExternalStore; null means "not read yet" (server render).
+export function useRuns() {
+  const raw = useSyncExternalStore(runs.subscribe, runs.snapshot, runs.serverSnapshot);
+  return useMemo(() => (raw === null ? null : runs.parseRuns(raw)), [raw]);
+}
+export function useDreamlines() {
+  const raw = useSyncExternalStore(dreams.subscribe, dreams.snapshot, dreams.serverSnapshot);
+  return useMemo(() => (raw === null ? null : dreams.parseDreamlines(raw)), [raw]);
+}
+export function useAudits() {
+  const raw = useSyncExternalStore(audits.subscribe, audits.snapshot, audits.serverSnapshot);
+  return useMemo(() => (raw === null ? null : audits.parseAudits(raw)), [raw]);
+}
+export function useJournal() {
+  const raw = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
+  return useMemo(() => (raw === null ? null : journal.parseEntries(raw)), [raw]);
+}
+export function useInterviews() {
+  const raw = useSyncExternalStore(interviews.subscribe, interviews.snapshot, interviews.serverSnapshot);
+  return useMemo(() => (raw === null ? null : interviews.parseInterviews(raw)), [raw]);
+}
+
+function ToolPage(props: { k: ToolKey; blurb?: string; action: string; onStart: () => void; rows: Row[] | null; empty: string }) {
+  const t = tool(props.k);
+  return (
+    <div className="space-y-8">
+      <header className="space-y-4">
+        <div className="space-y-2">
+          <p className="text-caption font-bold uppercase tracking-label text-muted-foreground">{t.when}</p>
+          <h1 className="text-display font-semibold tracking-tight">{t.title}</h1>
+          <p className="text-lead text-muted-foreground">{props.blurb ?? t.blurb}</p>
+        </div>
+        <Button size="lg" className="w-full sm:w-auto" onClick={props.onStart}>
+          {props.action}
+        </Button>
+      </header>
+
+      {props.rows !== null && (
+        <section className="space-y-3" aria-label="Saved on this device">
+          <h2 className="text-caption font-bold uppercase tracking-label">Saved on this device</h2>
+          {props.rows.length === 0 ? (
+            <p className="rounded-lg bg-card px-5 py-4 text-meta text-muted-foreground">{props.empty}</p>
+          ) : (
+            <ul className="divide-y divide-border rounded-lg bg-card">
+              {props.rows.map((r) => (
+                <li key={r.id}>
+                  <Link href={r.href} className="flex items-center gap-4 px-5 py-3 first:rounded-t-lg last:rounded-b-lg hover:bg-secondary">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-medium">{r.title}</p>
+                      <p className="text-meta text-muted-foreground">{r.meta}</p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="text-lead font-semibold tabular-nums">{r.figure}</p>
+                      <p className="text-caption text-muted-foreground">{r.figureLabel}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
+
+const of = (a: ReactNode, b: ReactNode) => (
+  <>
+    {a} <span className="text-muted-foreground">of</span> {b}
+  </>
+);
+
+export function FearSettingPage() {
+  const router = useRouter();
+  const list = useRuns();
+  const rows =
+    list?.map((r) => ({
+      id: r.id,
+      href: `/run/${r.id}`,
+      title: `What if I ${r.title.trim() || "..."}?`,
+      meta: `${fmtShort(r.createdAt)} · revisit ${fmtMonth(runs.revisitDate(r))}`,
+      figure: (
+        <>
+          {r.worst} <span className="text-muted-foreground">vs</span> {r.upside}
+        </>
+      ),
+      figureLabel: "pain vs upside",
+    })) ?? null;
+  const start = () => {
+    const run = runs.newRun();
+    runs.saveRun(run);
+    router.push(`/run/${run.id}`);
+  };
+  return <ToolPage k="fear" action="New fear-setting" onStart={start} rows={rows} empty="None yet. Redo it every 3 months." />;
+}
+
+export function DreamlinePage() {
+  const router = useRouter();
+  const list = useDreamlines();
+  const rows =
+    list?.map((d) => {
+      const picked = dreams.starred(d).map((p) => p.dream.text.trim()).filter(Boolean);
+      return {
+        id: d.id,
+        href: `/dreamline/${d.id}`,
+        title: picked.length ? picked.join(", ") : `${d.months}-month dreamline`,
+        meta: `${fmtShort(d.createdAt)} · revisit ${fmtMonth(dreams.revisitDate(d))}`,
+        figure: dreams.money(dreams.totals(d).tmi),
+        figureLabel: "a month",
+      };
+    }) ?? null;
+  const start = () => {
+    const dl = dreams.newDreamline();
+    dreams.saveDreamline(dl);
+    router.push(`/dreamline/${dl.id}`);
+  };
+  return <ToolPage k="dream" action="New dreamline" onStart={start} rows={rows} empty="None yet." />;
+}
+
+export function AuditPage() {
+  const router = useRouter();
+  const list = useAudits();
+  const rows =
+    list?.map((a) => {
+      const top = audits.pareto(a, "good");
+      return {
+        id: a.id,
+        href: `/audit/${a.id}`,
+        title: a.area.trim() || "80/20 audit",
+        meta: `${fmtShort(a.createdAt)} · redo ${fmtMonth(audits.revisitDate(a))}`,
+        figure: top.top.length ? of(top.top.length, top.scored) : "-",
+        figureLabel: "bring 80%",
+      };
+    }) ?? null;
+  const start = () => {
+    const a = audits.newAudit();
+    audits.saveAudit(a);
+    router.push(`/audit/${a.id}`);
+  };
+  return <ToolPage k="audit" action="New audit" onStart={start} rows={rows} empty="None yet. Redo it monthly." />;
+}
+
+export function JournalPage() {
+  const router = useRouter();
+  const list = useJournal();
+  const streak = list ? journal.streak(list) : 0;
+  const rows =
+    list?.slice(0, 14).map((e) => {
+      const day = journal.parseDay(e.date)!;
+      const parts = [journal.morningDone(e) && "Morning", journal.eveningDone(e) && "Evening"].filter(Boolean);
+      return {
+        id: e.date,
+        href: `/journal/${e.date}`,
+        title: day.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }),
+        meta: parts.join(" · "),
+        figure: `${parts.length}/2`,
+        figureLabel: "done",
+      };
+    }) ?? null;
+  return (
+    <ToolPage
+      k="journal"
+      blurb={streak > 1 ? `Five minutes, morning and night. ${streak} days in a row.` : undefined}
+      action="Today's page"
+      onStart={() => router.push(`/journal/${journal.today()}`)}
+      rows={rows}
+      empty="None yet."
+    />
+  );
+}
+
+export function InterviewPage() {
+  const router = useRouter();
+  const list = useInterviews();
+  const rows =
+    list?.map((iv) => ({
+      id: iv.id,
+      href: `/interview/${iv.id}`,
+      title: `${new Date(iv.createdAt).getFullYear()} self-interview`,
+      meta: `${fmtShort(iv.createdAt)} · redo ${fmtMonth(interviews.revisitDate(iv))}`,
+      figure: of(interviews.answered(iv), interviews.QUESTIONS.length),
+      figureLabel: "answered",
+    })) ?? null;
+  const start = () => {
+    const iv = interviews.newInterview();
+    interviews.saveInterview(iv);
+    router.push(`/interview/${iv.id}`);
+  };
+  return <ToolPage k="interview" action="New interview" onStart={start} rows={rows} empty="None yet. Redo it every year and compare." />;
+}

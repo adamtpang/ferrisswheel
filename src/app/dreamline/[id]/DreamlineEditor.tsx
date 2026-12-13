@@ -67,7 +67,7 @@ export default function DreamlineEditor() {
     return (
       <div className="space-y-4">
         <p>This dreamline is not on this device.</p>
-        <Link className="underline" href="/">Back</Link>
+        <Link className="underline" href="/dreamline">Back</Link>
       </div>
     );
 
@@ -108,7 +108,7 @@ export default function DreamlineEditor() {
   return (
     <div className="space-y-6">
       <nav className="flex items-center justify-between text-sm">
-        <Link href="/" className="text-meta text-primary underline decoration-sky underline-offset-[3px]">Home</Link>
+        <Link href="/dreamline" className="text-meta text-primary underline decoration-sky underline-offset-[3px]">All dreamlines</Link>
         <span className="text-caption text-muted-foreground">Saved · revisit {fmtShort(revisitDate(dl))}</span>
       </nav>
 
@@ -339,7 +339,7 @@ export default function DreamlineEditor() {
             onClick={() => {
               if (window.confirm("Delete this dreamline from this device?")) {
                 deleteDreamline(dl.id);
-                router.push("/");
+                router.push("/dreamline");
               }
             }}
           >
@@ -353,7 +353,7 @@ export default function DreamlineEditor() {
         {step < STEPS.length - 1 ? (
           <Button onClick={() => go(step + 1)}>Next</Button>
         ) : (
-          <Button onClick={() => router.push("/")}>Done</Button>
+          <Button onClick={() => router.push("/dreamline")}>Done</Button>
         )}
       </div>
     </div>

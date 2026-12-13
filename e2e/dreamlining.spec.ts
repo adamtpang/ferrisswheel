@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { openTool } from "./nav";
 import { watchRequests } from "./privacy";
 
 test("dreamlining works end to end and stays on the device", async ({ page, baseURL }) => {
   const net = watchRequests(page);
-  await page.goto("/");
+  await openTool(page, "Dreamline", "/dreamline");
   await page.getByRole("button", { name: "New dreamline" }).click();
   await expect(page).toHaveURL(/\/dreamline\/[\w-]+$/);
 
@@ -72,14 +73,14 @@ test("dreamlining works end to end and stays on the device", async ({ page, base
   await page.reload();
   await page.getByRole("button", { name: "Steps" }).click();
   await expect(page.locator("#step-having-0-0")).toHaveValue("Book a test ride");
-  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: "All dreamlines" }).click();
   const row = page.getByRole("link", { name: /Racing motorcycle, Home studio/ });
   await expect(row).toContainText("$3,800");
   await row.click();
   await page.getByRole("button", { name: "Steps" }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Delete dreamline" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/dreamline$/);
   await expect(page.getByRole("link", { name: /Racing motorcycle/ })).toHaveCount(0);
 
   expect(net.offsite(baseURL!)).toEqual([]);

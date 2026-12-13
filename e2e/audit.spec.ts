@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { openTool } from "./nav";
 import { watchRequests } from "./privacy";
 
 test("80/20 audit works end to end and stays on the device", async ({ page, baseURL }) => {
   const net = watchRequests(page);
-  await page.goto("/");
+  await openTool(page, "80/20", "/audit");
   await expect(page.getByText("None yet. Redo it monthly.")).toBeVisible();
   await page.getByRole("button", { name: "New audit" }).click();
   await expect(page).toHaveURL(/\/audit\/[\w-]+$/);
@@ -65,14 +66,14 @@ test("80/20 audit works end to end and stays on the device", async ({ page, base
   // Survives a reload, shows on the home page, then delete.
   await page.reload();
   await expect(page.locator("#item-2-name")).toHaveValue("Gamma");
-  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: "All audits" }).click();
   const row = page.getByRole("link", { name: /Clients/ });
   await expect(row).toContainText("2 of 5");
   await row.click();
   await page.getByRole("button", { name: "Not-to-do" }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Delete audit" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/audit$/);
   await expect(page.getByText("None yet. Redo it monthly.")).toBeVisible();
 
   expect(net.offsite(baseURL!)).toEqual([]);

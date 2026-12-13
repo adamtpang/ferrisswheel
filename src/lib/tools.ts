@@ -1,0 +1,28 @@
+// The tools, in nav order. One list feeds the nav bar, the overview and each tool's page.
+export type ToolKey = "fear" | "dream" | "audit" | "journal" | "interview";
+
+export const TOOLS: {
+  key: ToolKey;
+  href: string;
+  /** Short name for the nav pill. */
+  nav: string;
+  title: string;
+  blurb: string;
+  /** Label for the link from an editor back to this tool's page. */
+  back: string;
+  /** How often to come back. */
+  when: string;
+  /** Other routes that belong to this tool (its editor). */
+  also: string[];
+}[] = [
+  { key: "fear", href: "/fear-setting", nav: "Fear-setting", title: "Fear-setting", blurb: "Define your fears instead of your goals.", back: "All fear-settings", when: "Every 3 months", also: ["/run"] },
+  { key: "dream", href: "/dreamline", nav: "Dreamline", title: "Dreamlining", blurb: "Price your dreams and find your target monthly income.", back: "All dreamlines", when: "Every 6 or 12 months", also: [] },
+  { key: "audit", href: "/audit", nav: "80/20", title: "80/20 audit", blurb: "Find the few things that bring most of the good, and most of the trouble.", back: "All audits", when: "Monthly", also: [] },
+  { key: "journal", href: "/journal", nav: "Journal", title: "Journal", blurb: "Five minutes, morning and night.", back: "All days", when: "Daily", also: [] },
+  { key: "interview", href: "/interview", nav: "Interview", title: "Self-interview", blurb: "Answer the eleven questions every mentor got, about yourself.", back: "All interviews", when: "Yearly", also: [] },
+];
+
+export const tool = (key: ToolKey) => TOOLS.find((t) => t.key === key)!;
+
+const under = (path: string, base: string) => path === base || path.startsWith(`${base}/`);
+export const toolForPath = (path: string) => TOOLS.find((t) => [t.href, ...t.also].some((b) => under(path, b))) ?? null;

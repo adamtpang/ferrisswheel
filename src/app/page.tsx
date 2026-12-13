@@ -20,13 +20,19 @@ export default function Home() {
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[42px]">fearset</h1>
-        <p className="text-base leading-[1.6] text-muted-foreground sm:text-lg">Define your fears instead of your goals.</p>
+        <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[42px]">ferrisswheel</h1>
+        <p className="text-base leading-[1.6] text-muted-foreground sm:text-lg">Lifestyle design exercises. Everything stays on your device.</p>
       </header>
 
-      <Button size="lg" className="w-full sm:w-auto" onClick={start}>
-        New fear-setting
-      </Button>
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-[21px] leading-tight font-semibold sm:text-2xl">Fear-setting</h2>
+          <p className="text-base leading-[1.6] text-muted-foreground sm:text-lg">Define your fears instead of your goals.</p>
+        </div>
+        <Button size="lg" className="w-full sm:w-auto" onClick={start}>
+          New fear-setting
+        </Button>
+      </section>
 
       <section className="space-y-3">
         <h2 className="text-[13px] font-bold uppercase tracking-[0.1em]">Past runs</h2>
@@ -51,6 +57,11 @@ export default function Home() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="space-y-1 border-t border-border pt-6">
+        <h2 className="text-[21px] leading-tight font-semibold sm:text-2xl">Dreamlining</h2>
+        <p className="text-base leading-[1.6] text-muted-foreground sm:text-lg">Price your dreams and find your target monthly income. Coming next.</p>
       </section>
     </div>
   );

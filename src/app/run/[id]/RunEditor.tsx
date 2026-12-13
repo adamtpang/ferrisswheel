@@ -58,7 +58,7 @@ export default function RunEditor() {
   const md = toMarkdown(run);
   const day = new Date(run.createdAt);
   const localDay = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
-  const fileName = `fearset-${localDay}-${(run.title || "run").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "run"}.md`;
+  const fileName = `fear-setting-${localDay}-${(run.title || "run").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "run"}.md`;
   const copy = async () => {
     await navigator.clipboard.writeText(md);
     setCopied(true);

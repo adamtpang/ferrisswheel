@@ -1,15 +1,19 @@
 @AGENTS.md
 
-# CLAUDE.md - fearset
+# CLAUDE.md - ferrisswheel
 
-Fear-setting tool (Tim Ferriss's exercise). Spec: HANDOFF.md. v1 built 2026-11-21.
-Session name: `🦁 fearset`.
+A suite of lifestyle design tools from Tim Ferriss's exercises (formerly fearset, renamed 2026-12-12).
+Tool 1: fear-setting (spec: HANDOFF.md, v1 built 2026-11-21). Tool 2, next: dreamlining with target
+monthly income (4HWW, Definition step). Never put Tim's name or branding in the UI beyond the footer credit.
+Session name: `🎡 ferrisswheel`.
 
 ## Deployment record (2026-11-21)
 
-- Live: https://fearset.vercel.app (verified 200, run saves and survives reload, no requests carry content)
-- GitHub: https://github.com/adamtpang/fearset (public), branch `main`
-- Vercel: project `fearset` in `adamtpangs-projects`, linked to the repo, framework Next.js, production branch `main`
+- Live: https://ferrisswheel.vercel.app, and the old https://fearset.vercel.app still serves the same project.
+  localStorage is per address, so runs saved on fearset.vercel.app do not appear on ferrisswheel. Do not
+  redirect fearset.vercel.app until Adam has moved his runs (Download Markdown).
+- GitHub: https://github.com/adamtpang/ferrisswheel (public, renamed by hand from fearset), branch `main`
+- Vercel: project `ferrisswheel` (renamed from fearset 2026-12-12) in `adamtpangs-projects`, linked to the repo, framework Next.js, production branch `main`
 - Git-triggered builds are off (Ignored Build Step `exit 0`), per the rule for vercel.app-only sites.
   Deploy by hand from this folder: `vercel deploy --prod --scope adamtpangs-projects`, only from a clean, pushed commit.
 - No custom domain. Listed in `Aether/fleet.json` (tier 3, added 2026-11-21); no PostHog by design.
@@ -23,5 +27,5 @@ Session name: `🦁 fearset`.
   Fear-setting content must never leave the device. Do not add PostHog or any tracker without Adam's say-so.
 - Pages: `/` (history and new run), `/run/[id]` (the four steps in `RunEditor.tsx`, behind Suspense).
 - Checks before pushing to main: `npm run lint`, `npm run build`.
-- Deploy: Vercel project `fearset`, production builds from `main` only. No preview builds.
+- Deploy: Vercel project `ferrisswheel`, production builds from `main` only. No preview builds.
 - UI copy: minimal text, no em dashes.

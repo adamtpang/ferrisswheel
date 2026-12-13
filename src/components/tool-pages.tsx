@@ -6,6 +6,7 @@ import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import * as audits from "@/lib/audits";
 import * as dreams from "@/lib/dreamlines";
+import * as focus from "@/lib/focus";
 import * as interviews from "@/lib/interviews";
 import * as journal from "@/lib/journal";
 import * as runs from "@/lib/runs";
@@ -26,6 +27,10 @@ export function useDreamlines() {
 export function useAudits() {
   const raw = useSyncExternalStore(audits.subscribe, audits.snapshot, audits.serverSnapshot);
   return useMemo(() => (raw === null ? null : audits.parseAudits(raw)), [raw]);
+}
+export function usePlans() {
+  const raw = useSyncExternalStore(focus.subscribe, focus.snapshot, focus.serverSnapshot);
+  return useMemo(() => (raw === null ? null : focus.parsePlans(raw)), [raw]);
 }
 export function useJournal() {
   const raw = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
@@ -154,6 +159,26 @@ export function AuditPage() {
     router.push(`/audit/${a.id}`);
   };
   return <ToolPage k="audit" action="New audit" onStart={start} rows={rows} empty="None yet. Redo it monthly." />;
+}
+
+export function FocusPage() {
+  const router = useRouter();
+  const list = usePlans();
+  const rows =
+    list?.slice(0, 14).map((p) => {
+      const one = focus.theOne(p);
+      const ps = focus.picked(p);
+      const day = focus.parseDay(p.date)!;
+      return {
+        id: p.date,
+        href: `/focus/${p.date}`,
+        title: one?.task.text.trim() || "Nothing picked",
+        meta: `${day.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}${p.blocks ? ` · ${p.blocks} block${p.blocks > 1 ? "s" : ""}` : ""}`,
+        figure: ps.length ? `${ps.filter((x) => x.task.done).length}/${ps.length}` : "-",
+        figureLabel: "done",
+      };
+    }) ?? null;
+  return <ToolPage k="focus" action="Plan today" onStart={() => router.push(`/focus/${focus.today()}`)} rows={rows} empty="None yet." />;
 }
 
 export function JournalPage() {

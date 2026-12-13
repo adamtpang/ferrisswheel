@@ -8,7 +8,7 @@ const dmSans = DM_Sans({ variable: "--font-sans", subsets: ["latin"], axes: ["op
 
 export const metadata: Metadata = {
   title: "ferrisswheel",
-  description: "Five lifestyle design exercises: fear-setting, dreamlining, an 80/20 audit, a daily journal and a self-interview. Private: everything saves to your device only.",
+  description: "Six lifestyle design exercises: fear-setting, dreamlining, an 80/20 audit, today's one thing, a daily journal and a self-interview. Private: everything saves to your device only.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fbf9f9" };

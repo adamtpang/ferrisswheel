@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useAudits, useDreamlines, useInterviews, useJournal, useRuns } from "@/components/tool-pages";
+import { useAudits, useDreamlines, useInterviews, useJournal, usePlans, useRuns } from "@/components/tool-pages";
 import { streak } from "@/lib/journal";
 import { TOOLS, type ToolKey } from "@/lib/tools";
 
@@ -16,6 +16,7 @@ export default function Overview() {
   const dreamlines = useDreamlines();
   const audits = useAudits();
   const entries = useJournal();
+  const plans = usePlans();
   const interviews = useInterviews();
 
   const saved = (n: number | undefined) => (n ? `${n} saved` : null);
@@ -24,6 +25,7 @@ export default function Overview() {
     fear: saved(runs?.length),
     dream: saved(dreamlines?.length),
     audit: saved(audits?.length),
+    focus: saved(plans?.length),
     journal: days > 1 ? `${days} days in a row` : saved(entries?.length),
     interview: saved(interviews?.length),
   };
@@ -34,14 +36,14 @@ export default function Overview() {
         <p className="text-caption font-bold uppercase tracking-label text-muted-foreground">ferrisswheel</p>
         <h1 className="text-display font-semibold tracking-tight">Design the life you want, one exercise at a time.</h1>
         <p className="text-lead text-muted-foreground">
-          Five short lifestyle design exercises from Tim Ferriss&apos;s books. Face a fear, price a dream, cut what drains you, and check in with yourself.
+          Six short lifestyle design exercises. Face a fear, price a dream, cut what drains you, protect your focus, and check in with yourself.
         </p>
       </header>
 
       <section aria-label="The tools" className="space-y-3">
         <ol className="grid gap-3 sm:grid-cols-2">
-          {TOOLS.map((t, i) => (
-            <li key={t.key} className={i === 0 ? "sm:col-span-2" : ""}>
+          {TOOLS.map((t) => (
+            <li key={t.key}>
               <Link
                 href={t.href}
                 className="group flex h-full flex-col gap-3 rounded-lg bg-card p-5 transition-[transform,box-shadow] duration-200 hover:shadow-[0_10px_30px_-14px_rgb(0_21_35/0.25)] active:scale-[0.985] motion-reduce:transition-none"

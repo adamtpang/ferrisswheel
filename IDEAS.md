@@ -12,7 +12,7 @@ reason to come back, is Tim's own or his core framing, and connects to the tools
 1. **80/20 audit + not-to-do list** (BUILT 2026-12-12, `/audit/[id]`) (4HWW, Pareto chapter). List customers, activities or people,
    score value and pain, sort, see the few driving most results and most problems, tag each
    multiply / passive / cut, keep a standing not-to-do list. Monthly. Has real math.
-2. **Today's one thing** (4HWW daily two tasks + Titans focus block). Evening or morning: list what
+2. **Today's one thing** (BUILT 2026-12-12) (4HWW daily two tasks + Titans focus block). Evening or morning: list what
    makes you anxious, two yes/no tests per task, keep at most two, pick one, one long timed block,
    log done or not. Daily, streaks.
 3. **Morning and evening journal** (BUILT 2026-12-12, `/journal/[date]`; monthly review not built yet) (Titans, Tim's routine). Morning: three gratitudes from four

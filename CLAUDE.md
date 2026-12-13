@@ -30,7 +30,8 @@ Session name: `🎡 ferrisswheel`.
   (dreamlining: Dreams, Pick 4, Cost, Steps in `DreamlineEditor.tsx`). Both editors sit behind Suspense.
 - Checks before pushing to main: `npm run lint`, then `npm run test:e2e` (builds, then runs both tools end
   to end on phone and desktop in installed Microsoft Edge, including export, reload, delete, and a check
-  that nothing typed leaves the device). Tests live in `e2e/`.
+  that nothing typed leaves the device). Tests live in `e2e/`. After a deploy, check production with
+  `E2E_BASE_URL=https://ferrisswheel.vercel.app npx playwright test`.
 - Design tokens: `src/app/globals.css`, measured live from tim.blog's theme 2026-12-12; use token classes
   (`text-display`, `text-caption`, `text-sky`...), never raw hex or px. Icons: edit `src/app/icon.svg`,
   then `node scripts/make-icons.mjs`. Next tool candidates: `IDEAS.md`.

@@ -28,6 +28,11 @@ Session name: `🎡 ferrisswheel`.
   Fear-setting content must never leave the device. Do not add PostHog or any tracker without Adam's say-so.
 - Pages: `/` (both tools and their history), `/run/[id]` (fear-setting, `RunEditor.tsx`), `/dreamline/[id]`
   (dreamlining: Dreams, Pick 4, Cost, Steps in `DreamlineEditor.tsx`). Both editors sit behind Suspense.
-- Checks before pushing to main: `npm run lint`, `npm run build`.
+- Checks before pushing to main: `npm run lint`, then `npm run test:e2e` (builds, then runs both tools end
+  to end on phone and desktop in installed Microsoft Edge, including export, reload, delete, and a check
+  that nothing typed leaves the device). Tests live in `e2e/`.
+- Design tokens: `src/app/globals.css`, measured live from tim.blog's theme 2026-12-12; use token classes
+  (`text-display`, `text-caption`, `text-sky`...), never raw hex or px. Icons: edit `src/app/icon.svg`,
+  then `node scripts/make-icons.mjs`. Next tool candidates: `IDEAS.md`.
 - Deploy: Vercel project `ferrisswheel`, production builds from `main` only. No preview builds.
 - UI copy: minimal text, no em dashes.

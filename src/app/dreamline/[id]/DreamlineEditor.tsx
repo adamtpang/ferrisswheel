@@ -31,11 +31,11 @@ import { fmtDate, fmtShort } from "@/lib/runs";
 
 const STEPS = ["Dreams", "Pick 4", "Cost", "Steps"] as const;
 const STEP_LABELS = ["Now", "Tomorrow", "Day after"] as const;
-const label = "text-[13px] font-bold uppercase tracking-[0.1em]";
-const heading = "text-[21px] leading-tight font-semibold sm:text-2xl";
-const help = "text-base leading-[1.6] text-muted-foreground";
+const label = "text-caption font-bold uppercase tracking-label";
+const heading = "text-title font-semibold";
+const help = "text-body text-muted-foreground";
 const pill = (on: boolean) =>
-  `min-h-11 rounded-full border px-4 text-[15px] font-semibold ${on ? "bg-primary text-primary-foreground border-primary" : "bg-card border-input text-foreground"}`;
+  `min-h-11 rounded-full border px-4 text-meta font-semibold ${on ? "bg-primary text-primary-foreground border-primary" : "bg-card border-input text-foreground"}`;
 
 // A whole-currency amount field with a fixed $ in front.
 function MoneyInput(props: { id: string; value: string; onChange: (v: string) => void; className?: string }) {
@@ -108,8 +108,8 @@ export default function DreamlineEditor() {
   return (
     <div className="space-y-6">
       <nav className="flex items-center justify-between text-sm">
-        <Link href="/" className="text-[15px] text-primary underline decoration-[#87CEFF] underline-offset-[3px]">Home</Link>
-        <span className="text-[13px] text-muted-foreground">Saved · revisit {fmtShort(revisitDate(dl))}</span>
+        <Link href="/" className="text-meta text-primary underline decoration-sky underline-offset-[3px]">Home</Link>
+        <span className="text-caption text-muted-foreground">Saved · revisit {fmtShort(revisitDate(dl))}</span>
       </nav>
 
       <ol className="grid grid-cols-4 gap-2" aria-label="Steps">
@@ -119,7 +119,7 @@ export default function DreamlineEditor() {
               type="button"
               onClick={() => go(i)}
               aria-current={i === step ? "step" : undefined}
-              className={`w-full min-h-11 whitespace-nowrap rounded-full border px-1 text-[13px] font-semibold ${i === step ? "bg-primary text-primary-foreground border-primary" : "bg-card border-input text-foreground"}`}
+              className={`w-full min-h-11 whitespace-nowrap rounded-full border px-1 text-caption font-semibold ${i === step ? "bg-primary text-primary-foreground border-primary" : "bg-card border-input text-foreground"}`}
             >
               <span className="hidden sm:inline">{i + 1}. </span>{s}
             </button>
@@ -130,7 +130,7 @@ export default function DreamlineEditor() {
       {step === 0 && (
         <section className="space-y-6">
           <div className="space-y-2">
-            <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[42px]">What if you couldn&apos;t fail?</h1>
+            <h1 className="text-display font-semibold tracking-tight">What if you couldn&apos;t fail?</h1>
             <p className={help}>Up to five of each. Don&apos;t judge it and don&apos;t worry about how yet. Stuck? Write the opposite of what you hate or fear.</p>
           </div>
           <div className="flex items-center gap-2" role="group" aria-label="Timeline">
@@ -145,7 +145,7 @@ export default function DreamlineEditor() {
             <div key={k.key} className="space-y-3 rounded-lg bg-card p-4">
               <div className="space-y-0.5">
                 <h2 className={label}>{k.label}</h2>
-                <p className="text-[15px] leading-6 text-muted-foreground">{k.hint}</p>
+                <p className="text-meta text-muted-foreground">{k.hint}</p>
               </div>
               {dl[k.key].map((d, i) => (
                 <div key={i} className="space-y-2">
@@ -206,7 +206,7 @@ export default function DreamlineEditor() {
             <h1 className={heading}>Which four would change everything?</h1>
             <p className={help}>Pick the most exciting or important, from any column.</p>
           </div>
-          <p className="text-[21px] font-semibold tabular-nums">
+          <p className="text-title font-semibold tabular-nums">
             {picks.length} <span className="text-muted-foreground">of {MAX_STARRED}</span>
           </p>
           {KINDS.map((k) => {
@@ -264,7 +264,7 @@ export default function DreamlineEditor() {
                       type="button"
                       aria-pressed={dream.costType === c}
                       onClick={() => setDream(kind, index, { costType: c })}
-                      className={`min-h-10 rounded-full px-3 text-[13px] font-semibold ${dream.costType === c ? "bg-primary text-primary-foreground" : "text-foreground"}`}
+                      className={`min-h-10 rounded-full px-3 text-caption font-semibold ${dream.costType === c ? "bg-primary text-primary-foreground" : "text-foreground"}`}
                     >
                       {c === "month" ? "/month" : "once"}
                     </button>
@@ -272,7 +272,7 @@ export default function DreamlineEditor() {
                 </div>
               </div>
               {dream.costType === "once" && dream.cost.trim() && (
-                <p className="text-[15px] leading-6 text-muted-foreground">{money(monthlyCost(dream, dl.months))} a month over {dl.months} months</p>
+                <p className="text-meta text-muted-foreground">{money(monthlyCost(dream, dl.months))} a month over {dl.months} months</p>
               )}
             </div>
           ))}
@@ -281,7 +281,7 @@ export default function DreamlineEditor() {
             <MoneyInput id="expenses" className="w-44" value={dl.expenses} onChange={(v) => update({ expenses: v })} />
           </div>
           <div className="space-y-3 rounded-lg bg-card p-4">
-            <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-[15px] leading-6">
+            <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-meta">
               <dt className="text-muted-foreground">Having</dt>
               <dd className="tabular-nums text-right">{money(t.A)}</dd>
               <dt className="text-muted-foreground">Being</dt>
@@ -293,8 +293,8 @@ export default function DreamlineEditor() {
             </dl>
             <div className="border-t border-border pt-3">
               <p className={label}>Target monthly income</p>
-              <p className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] tabular-nums">{money(t.tmi)}</p>
-              <p className="text-[15px] leading-6 text-muted-foreground">
+              <p className="text-figure font-semibold tracking-tight tabular-nums">{money(t.tmi)}</p>
+              <p className="text-meta text-muted-foreground">
                 That is <span className="font-semibold text-foreground tabular-nums">{money(t.tdi)}</span> a day.
               </p>
             </div>
@@ -335,7 +335,7 @@ export default function DreamlineEditor() {
           </div>
           <button
             type="button"
-            className="text-[13px] text-muted-foreground underline decoration-[#D0D2D4] underline-offset-[3px]"
+            className="text-caption text-muted-foreground underline decoration-ink-line underline-offset-[3px]"
             onClick={() => {
               if (window.confirm("Delete this dreamline from this device?")) {
                 deleteDreamline(dl.id);

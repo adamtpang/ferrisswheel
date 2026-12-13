@@ -14,15 +14,15 @@ function Tool(props: { title: string; blurb: string; action: string; onStart: ()
     <section className="rounded-lg bg-card">
       <div className="space-y-4 p-5">
         <div className="space-y-1">
-          <h2 className="text-[21px] leading-tight font-semibold sm:text-2xl">{props.title}</h2>
-          <p className="text-base leading-[1.6] text-muted-foreground">{props.blurb}</p>
+          <h2 className="text-title font-semibold">{props.title}</h2>
+          <p className="text-body text-muted-foreground">{props.blurb}</p>
         </div>
         <Button size="lg" className="w-full sm:w-auto" onClick={props.onStart}>
           {props.action}
         </Button>
       </div>
       {props.past === null ? null : props.past.length === 0 ? (
-        <p className="border-t border-border px-5 py-4 text-[15px] leading-6 text-muted-foreground">{props.empty}</p>
+        <p className="border-t border-border px-5 py-4 text-meta text-muted-foreground">{props.empty}</p>
       ) : (
         <ul className="divide-y divide-border border-t border-border">
           {props.past.map((r) => (
@@ -30,11 +30,11 @@ function Tool(props: { title: string; blurb: string; action: string; onStart: ()
               <Link href={r.href} className="flex items-center gap-4 px-5 py-3 hover:bg-secondary last:rounded-b-lg">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{r.title}</p>
-                  <p className="text-[15px] leading-6 text-muted-foreground">{r.meta}</p>
+                  <p className="text-meta text-muted-foreground">{r.meta}</p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-[21px] leading-tight font-semibold tabular-nums">{r.figure}</p>
-                  <p className="text-[13px] text-muted-foreground">{r.figureLabel}</p>
+                  <p className="text-lead font-semibold tabular-nums">{r.figure}</p>
+                  <p className="text-caption text-muted-foreground">{r.figureLabel}</p>
                 </div>
               </Link>
             </li>
@@ -94,8 +94,8 @@ export default function Home() {
   return (
     <div className="space-y-6">
       <header className="space-y-2 pb-2">
-        <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[42px]">ferrisswheel</h1>
-        <p className="text-base leading-[1.6] text-muted-foreground sm:text-lg">Lifestyle design exercises. Everything stays on your device.</p>
+        <h1 className="text-display font-semibold tracking-tight">ferrisswheel</h1>
+        <p className="text-body text-muted-foreground sm:text-lg">Lifestyle design exercises. Everything stays on your device.</p>
       </header>
 
       <Tool

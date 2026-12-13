@@ -77,8 +77,8 @@ export default function RunEditor() {
   return (
     <div className="space-y-6">
       <nav className="flex items-center justify-between text-sm">
-        <Link href="/" className="text-[15px] text-primary underline decoration-[#87CEFF] underline-offset-[3px]">Home</Link>
-        <span className="text-[13px] text-muted-foreground">Saved · revisit {fmtShort(revisitDate(run))}</span>
+        <Link href="/" className="text-meta text-primary underline decoration-sky underline-offset-[3px]">Home</Link>
+        <span className="text-caption text-muted-foreground">Saved · revisit {fmtShort(revisitDate(run))}</span>
       </nav>
 
       <ol className="grid grid-cols-4 gap-2" aria-label="Steps">
@@ -88,7 +88,7 @@ export default function RunEditor() {
               type="button"
               onClick={() => go(i)}
               aria-current={i === step ? "step" : undefined}
-              className={`w-full min-h-11 whitespace-nowrap rounded-full border px-1 text-[13px] font-semibold ${i === step ? "bg-primary text-primary-foreground border-primary" : "bg-card border-input text-foreground"}`}
+              className={`w-full min-h-11 whitespace-nowrap rounded-full border px-1 text-caption font-semibold ${i === step ? "bg-primary text-primary-foreground border-primary" : "bg-card border-input text-foreground"}`}
             >
               <span className="hidden sm:inline">{i + 1}. </span>{s}
             </button>
@@ -99,7 +99,7 @@ export default function RunEditor() {
       {step === 0 && (
         <section className="space-y-5">
           <div className="space-y-2">
-            <Label htmlFor="title" className="text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[42px]">What if I...?</Label>
+            <Label htmlFor="title" className="text-display font-semibold tracking-tight">What if I...?</Label>
             <Input
               id="title"
               className=""
@@ -108,16 +108,16 @@ export default function RunEditor() {
               onChange={(e) => update({ title: e.target.value })}
             />
           </div>
-          <p className="border-l-2 border-[#87CEFF] pl-4 text-base leading-[1.6]">
+          <p className="border-l-2 border-sky pl-4 text-body">
             Has anyone else in history, less smart or less driven, figured this out?
           </p>
-          <p className="text-[15px] leading-6 text-muted-foreground">Aim for 10 to 20 rows. Enter adds a row.</p>
+          <p className="text-meta text-muted-foreground">Aim for 10 to 20 rows. Enter adds a row.</p>
 
           <div className="hidden sm:grid grid-cols-[1fr_1fr_1fr_2.75rem] gap-2">
             {COLS.map((c) => (
               <div key={c.key} className="space-y-0.5">
-                <p className="text-[13px] font-bold uppercase tracking-[0.1em]">{c.label}</p>
-                <p className="text-[13px] text-muted-foreground">{c.hint}</p>
+                <p className="text-caption font-bold uppercase tracking-label">{c.label}</p>
+                <p className="text-caption text-muted-foreground">{c.hint}</p>
               </div>
             ))}
           </div>
@@ -125,7 +125,7 @@ export default function RunEditor() {
             {run.fears.map((f, i) => (
               <div key={i} className="grid gap-4 rounded-lg bg-card p-4 sm:grid-cols-[1fr_1fr_1fr_2.75rem] sm:gap-2 sm:bg-transparent sm:p-0">
                 <div className="-mt-1 -mr-2 flex items-center justify-between sm:hidden">
-                  <p className="text-[15px] font-semibold text-muted-foreground">Fear {i + 1}</p>
+                  <p className="text-meta font-semibold text-muted-foreground">Fear {i + 1}</p>
                   <button
                     type="button"
                     onClick={() => removeRow(i)}
@@ -138,8 +138,8 @@ export default function RunEditor() {
                 {COLS.map((c) => (
                   <div key={c.key} className="space-y-2 sm:space-y-0">
                     <Label htmlFor={`fear-${i}-${c.key}`} className="flex flex-col items-start gap-0.5 sm:sr-only">
-                      <span className="text-[13px] font-bold uppercase tracking-[0.1em]">{c.label}</span>
-                      <span className="text-[13px] font-medium text-muted-foreground">{c.hint}</span>
+                      <span className="text-caption font-bold uppercase tracking-label">{c.label}</span>
+                      <span className="text-caption font-medium text-muted-foreground">{c.hint}</span>
                     </Label>
                     <Input
                       id={`fear-${i}-${c.key}`}
@@ -173,18 +173,18 @@ export default function RunEditor() {
 
       {step === 1 && (
         <section className="space-y-3">
-          <h1 className="text-[21px] leading-tight font-semibold sm:text-2xl">What would an attempt or a partial success get you?</h1>
-          <p className="text-base leading-[1.6] text-muted-foreground">Confidence, skills, emotional or financial gains. A base hit counts. Take 10 to 15 minutes.</p>
-          <Textarea className="min-h-64" value={run.benefits} onChange={(e) => update({ benefits: e.target.value })} />
+          <h1 className="text-title font-semibold">What would an attempt or a partial success get you?</h1>
+          <p className="text-body text-muted-foreground">Confidence, skills, emotional or financial gains. A base hit counts. Take 10 to 15 minutes.</p>
+          <Textarea aria-label="Benefits" className="min-h-64" value={run.benefits} onChange={(e) => update({ benefits: e.target.value })} />
         </section>
       )}
 
       {step === 2 && (
         <section className="space-y-4">
           <div className="space-y-1">
-            <p className="text-[13px] font-bold uppercase tracking-[0.1em] text-destructive">Don&apos;t skip this one</p>
-            <h1 className="text-[21px] leading-tight font-semibold sm:text-2xl">If you avoid this, and choices like it, what does life look like?</h1>
-            <p className="text-base leading-[1.6] text-muted-foreground">Emotional, financial and physical costs.</p>
+            <p className="text-caption font-bold uppercase tracking-label text-destructive">Don&apos;t skip this one</p>
+            <h1 className="text-title font-semibold">If you avoid this, and choices like it, what does life look like?</h1>
+            <p className="text-body text-muted-foreground">Emotional, financial and physical costs.</p>
           </div>
           {([
             ["m6", "In 6 months"],
@@ -192,7 +192,7 @@ export default function RunEditor() {
             ["y3", "In 3 years"],
           ] as const).map(([k, label]) => (
             <div key={k} className="space-y-1">
-              <Label htmlFor={`cost-${k}`} className="text-[13px] font-bold uppercase tracking-[0.1em]">{label}</Label>
+              <Label htmlFor={`cost-${k}`} className="text-caption font-bold uppercase tracking-label">{label}</Label>
               <Textarea
                 id={`cost-${k}`}
                 className=""
@@ -206,15 +206,15 @@ export default function RunEditor() {
 
       {step === 3 && (
         <section className="space-y-6">
-          <h1 className="text-[21px] leading-tight font-semibold sm:text-2xl">Result</h1>
+          <h1 className="text-title font-semibold">Result</h1>
           {([
             ["worst", "Worst case impact", "How bad, and how temporary or reversible?"],
             ["upside", "Upside impact", "How good if it works, even partly?"],
           ] as const).map(([k, label, hint]) => (
             <div key={k} className="space-y-3">
               <div className="flex items-baseline justify-between">
-                <Label className="text-[13px] font-bold uppercase tracking-[0.1em]">{label}</Label>
-                <span className="text-[21px] font-semibold tabular-nums">{run[k]}</span>
+                <Label className="text-caption font-bold uppercase tracking-label">{label}</Label>
+                <span className="text-title font-semibold tabular-nums">{run[k]}</span>
               </div>
               <Slider
                 min={1}
@@ -224,38 +224,38 @@ export default function RunEditor() {
                 onValueChange={(v) => update({ [k]: Array.isArray(v) ? v[0] : v } as Partial<Run>)}
                 thumbLabel={label}
               />
-              <p className="text-[15px] leading-6 text-muted-foreground">{hint}</p>
+              <p className="text-meta text-muted-foreground">{hint}</p>
             </div>
           ))}
           <div className="rounded-lg bg-card p-5">
             <div className="grid grid-cols-2 divide-x divide-border text-center">
               <div>
-                <p className="text-[42px] leading-none font-semibold tabular-nums">{run.worst}</p>
-                <p className="pt-2 text-[13px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Pain</p>
+                <p className="text-figure font-semibold tabular-nums">{run.worst}</p>
+                <p className="pt-2 text-caption font-bold uppercase tracking-label text-muted-foreground">Pain</p>
               </div>
               <div>
-                <p className="text-[42px] leading-none font-semibold tabular-nums text-primary">{run.upside}</p>
-                <p className="pt-2 text-[13px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Upside</p>
+                <p className="text-figure font-semibold tabular-nums text-primary">{run.upside}</p>
+                <p className="pt-2 text-caption font-bold uppercase tracking-label text-muted-foreground">Upside</p>
               </div>
             </div>
-            <p className="pt-4 text-center text-base leading-[1.6]">
+            <p className="pt-4 text-center text-body">
               Risking {article(run.worst)} <strong>{run.worst}</strong> of pain for {article(run.upside)} <strong>{run.upside}</strong> of upside.
             </p>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="step" className="text-[13px] font-bold uppercase tracking-[0.1em]">Smallest first step</Label>
+            <Label htmlFor="step" className="text-caption font-bold uppercase tracking-label">Smallest first step</Label>
             <Input id="step" value={run.firstStep} onChange={(e) => update({ firstStep: e.target.value })} />
-            <Label htmlFor="when" className="text-[13px] font-bold uppercase tracking-[0.1em] pt-2">When</Label>
+            <Label htmlFor="when" className="text-caption font-bold uppercase tracking-label pt-2">When</Label>
             <Input id="when" placeholder="Tomorrow 9am" value={run.firstStepWhen} onChange={(e) => update({ firstStepWhen: e.target.value })} />
           </div>
-          <p className="text-[13px] font-bold uppercase tracking-[0.1em]">Save as Markdown</p>
+          <p className="text-caption font-bold uppercase tracking-label">Save as Markdown</p>
           <div className="-mt-4 grid grid-cols-2 gap-2 sm:flex">
             <Button variant="outline" onClick={copy}>{copied ? "Copied" : "Copy"}</Button>
             <Button variant="outline" onClick={download}>Download</Button>
           </div>
           <button
             type="button"
-            className="text-[13px] text-muted-foreground underline decoration-[#D0D2D4] underline-offset-[3px]"
+            className="text-caption text-muted-foreground underline decoration-ink-line underline-offset-[3px]"
             onClick={() => {
               if (window.confirm("Delete this run from this device?")) {
                 deleteRun(run.id);

@@ -263,3 +263,20 @@ Use the same focus classes as the input.
 - The existing footer line: "Based on Tim Ferriss's fear-setting talk (TED, 2017). Not affiliated." It is the right amount of credit.
 
 **The test:** crop the footer off a phone screenshot of fearset. If someone could take it for a page on tim.blog, it is too close, and the usual cause is gold, a navy header, or his name. If it reads as "a calm tool by someone who likes that blog", the line is right.
+
+## Update 2026-12-12: live measurement, baked into the code
+
+- **Live site:** `tim.blog/2017/05/15/fear-setting/` loaded in a normal browser with no bot check.
+  Computed styles and the theme's own presets (`--wp--preset--*`, `--wp--custom--*`) were read directly.
+- **Result:** the palette matches section 1 exactly, and the theme names four background shades
+  (#FFFFFF, #FBF9F9, #F6F1F1, #EFE9E9), four ink shades (#001523, #1C2F3B, #40505A, #66737B),
+  primary #0071C0, secondary #87CEFF and accent #F8C43B. Body copy is DM Sans 500 at the fluid
+  "small" preset (16 to 18px), line height 1.6. Headings are 600 with -0.02em tracking.
+- **Fluid scale:** the theme's type presets (small, medium, large, x-large, xx-large) and spacing
+  presets are now tokens in `src/app/globals.css` (`text-body`, `text-lead`, `text-title`,
+  `text-section`, `text-display`, `--space-*`), plus fixed UI sizes `text-caption` (13px) and
+  `text-meta` (15/24px). Radii: 3, 8, 10, 20px and full pill. Line heights 1.1, 1.25, 1.4, 1.6, 2.
+- **Class merging:** `src/lib/utils.ts` registers these token names with `cn`, so a token class
+  always overrides a component default.
+- **Still not copied:** his logo, name, nav bar, photos, favicon, podcast and book art. The favicon
+  is our own ferris wheel (`src/app/icon.svg`, rendered by `scripts/make-icons.mjs`).

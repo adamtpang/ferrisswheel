@@ -17,9 +17,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${dmSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans font-medium">
         <main className="flex-1 w-full max-w-[800px] mx-auto px-6 py-8 sm:py-12">{children}</main>
-        <footer className="w-full max-w-[800px] mx-auto px-6 pb-10 text-[15px] leading-6 text-muted-foreground">
+        <footer className="w-full max-w-[800px] mx-auto px-6 pb-10 text-meta text-muted-foreground">
           Based on Tim Ferriss&apos;s work, starting with his{" "}
-          <a className="text-primary underline decoration-[#87CEFF] underline-offset-[3px]" href="https://www.youtube.com/watch?v=5J6jAC6XxAI" target="_blank" rel="noreferrer">
+          <a className="text-primary underline decoration-sky underline-offset-[3px]" href="https://www.youtube.com/watch?v=5J6jAC6XxAI" target="_blank" rel="noreferrer">
             fear-setting talk (TED, 2017)
           </a>
           . Not affiliated. Your runs stay on this device.

@@ -48,26 +48,107 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+  Design tokens, measured from tim.blog's theme presets (live, 2026-12-12).
+  Colors, type scale, line heights, radii and spacing match its theme.json
+  values. Names are ours. Only tokens live here: no logo, nav or imagery.
+  Full write-up: docs/design/TIM_BLOG_DIRECTION.md
+*/
 :root {
-  --background: oklch(0.984 0.002 17.2);          /* paper #FBF9F9 */
-  --foreground: oklch(0.186 0.041 238.2);         /* ink #001523 */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.186 0.041 238.2);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.186 0.041 238.2);
-  --primary: oklch(0.538 0.149 249.2);            /* blue #0071C0 */
+  /* Neutrals: warm paper, cool navy ink */
+  --paper-1: #FFFFFF;     /* cards, inputs */
+  --paper-2: #FBF9F9;     /* page */
+  --paper-3: #F6F1F1;     /* bands, hover */
+  --paper-4: #EFE9E9;     /* hairlines */
+  --ink-1: #001523;       /* text, headings */
+  --ink-2: #1C2F3B;
+  --ink-3: #40505A;
+  --ink-4: #66737B;       /* muted text */
+  --ink-subtle: #7E878E;  /* meta, input borders */
+  --ink-line: #D0D2D4;    /* meta link underline */
+  /* Brand */
+  --blue: #0071C0;        /* primary: links, buttons */
+  --sky: #87CEFF;         /* secondary: link underline, small pill */
+  --gold: #F8C43B;        /* accent */
+
+  /* Fluid spacing scale */
+  --space-xx-small: clamp(0.5rem, 1vw, 0.5rem);
+  --space-x-small: clamp(0.5rem, 1vw, 1rem);
+  --space-small: clamp(0.75rem, 1.5vw, 1.5rem);
+  --space-medium: clamp(1rem, 2.5vw, 2rem);
+  --space-large: clamp(1.5rem, 4vw, 3rem);
+  --space-x-large: clamp(1.5rem, 6.5vw, 4rem);
+  --space-xx-large: clamp(2rem, 7.5vw, 6rem);
+}
+
+@theme {
+  --color-paper-1: var(--paper-1);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-paper-4: var(--paper-4);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-ink-line: var(--ink-line);
+  --color-blue: var(--blue);
+  --color-sky: var(--sky);
+  --color-gold: var(--gold);
+
+  /* Fluid type scale (theme presets), plus the fixed UI sizes it uses */
+  --text-caption: 13px;   /* buttons, uppercase labels */
+  --text-caption--line-height: 1.6;
+  --text-meta: 15px;      /* dates, byline, footnotes */
+  --text-meta--line-height: 24px;
+  --text-body: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.227), 1.125rem);        /* "small" */
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.455), 1.375rem); /* "medium" */
+  --text-lead--line-height: 1.4;
+  --text-title: clamp(1.25rem, 1.25rem + ((1vw - 0.2rem) * 1.364), 2rem);     /* "large" */
+  --text-title--line-height: 1.1;
+  --text-section: clamp(1.5rem, 1.5rem + ((1vw - 0.2rem) * 2.045), 2.625rem); /* "x-large" */
+  --text-section--line-height: 1.1;
+  --text-display: clamp(2rem, 2rem + ((1vw - 0.2rem) * 2.727), 3.5rem);       /* "xx-large" */
+  --text-display--line-height: 1.1;
+  --text-figure: 2.625rem; /* big numbers */
+  --text-figure--line-height: 1;
+
+  --leading-tiny: 1.1;
+  --leading-small: 1.25;
+  --leading-medium: 1.4;
+  --leading-normal: 1.6;
+  --leading-large: 2;
+
+  --tracking-tight: -0.02em;  /* headings */
+  --tracking-label: 0.1em;    /* uppercase labels */
+
+  --radius-tiny: 3px;
+  --radius-small: 8px;
+  --radius-medium: 10px;
+  --radius-large: 20px;
+}
+
+:root {
+  --background: var(--paper-2);
+  --foreground: var(--ink-1);
+  --card: var(--paper-1);
+  --card-foreground: var(--ink-1);
+  --popover: var(--paper-1);
+  --popover-foreground: var(--ink-1);
+  --primary: var(--blue);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.962 0.005 17.3);           /* paper 2 #F6F1F1 */
-  --secondary-foreground: oklch(0.186 0.041 238.2);
-  --muted: oklch(0.962 0.005 17.3);
-  --muted-foreground: oklch(0.547 0.020 234.8);   /* #66737B */
-  --accent: oklch(0.962 0.005 17.3);
-  --accent-foreground: oklch(0.186 0.041 238.2);
+  --secondary: var(--paper-3);
+  --secondary-foreground: var(--ink-1);
+  --muted: var(--paper-3);
+  --muted-foreground: var(--ink-4);
+  --accent: var(--paper-3);
+  --accent-foreground: var(--ink-1);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.939 0.006 17.3);              /* hairline #EFE9E9 */
-  --input: oklch(0.618 0.015 241.1);              /* #7E878E, 3.49:1 on paper */
-  --ring: oklch(0.538 0.149 249.2);
-  --radius: 0.5rem;
+  --border: var(--paper-4);
+  --input: var(--ink-subtle);  /* 3.49:1 on paper */
+  --ring: var(--blue);
+  --radius: 8px;
 }
 
 .dark {

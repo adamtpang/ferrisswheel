@@ -6,6 +6,7 @@ import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import * as audits from "@/lib/audits";
 import * as dreams from "@/lib/dreamlines";
+import * as interviews from "@/lib/interviews";
 import * as journal from "@/lib/journal";
 import { fmtMonth, fmtShort, newRun, parseRuns, revisitDate, saveRun, serverSnapshot, snapshot, subscribe } from "@/lib/runs";
 
@@ -56,6 +57,8 @@ export default function Home() {
   const rawAudits = useSyncExternalStore(audits.subscribe, audits.snapshot, audits.serverSnapshot);
   const rawJournal = useSyncExternalStore(journal.subscribe, journal.snapshot, journal.serverSnapshot);
   const entries = useMemo(() => (rawJournal === null ? null : journal.parseEntries(rawJournal)), [rawJournal]);
+  const rawInterviews = useSyncExternalStore(interviews.subscribe, interviews.snapshot, interviews.serverSnapshot);
+  const interviewList = useMemo(() => (rawInterviews === null ? null : interviews.parseInterviews(rawInterviews)), [rawInterviews]);
   const auditList = useMemo(() => (rawAudits === null ? null : audits.parseAudits(rawAudits)), [rawAudits]);
 
   function start() {
@@ -122,6 +125,26 @@ export default function Home() {
       };
     }) ?? null;
 
+  function startInterview() {
+    const iv = interviews.newInterview();
+    interviews.saveInterview(iv);
+    router.push(`/interview/${iv.id}`);
+  }
+
+  const interviewRows: Row[] | null =
+    interviewList?.map((iv) => ({
+      id: iv.id,
+      href: `/interview/${iv.id}`,
+      title: `${new Date(iv.createdAt).getFullYear()} self-interview`,
+      meta: `${fmtShort(iv.createdAt)} · redo ${fmtMonth(interviews.revisitDate(iv))}`,
+      figure: (
+        <>
+          {interviews.answered(iv)} <span className="text-muted-foreground">of</span> {interviews.QUESTIONS.length}
+        </>
+      ),
+      figureLabel: "answered",
+    })) ?? null;
+
   const streak = entries ? journal.streak(entries) : 0;
   const journalRows: Row[] | null =
     entries?.slice(0, 7).map((e) => {
@@ -178,6 +201,15 @@ export default function Home() {
         onStart={startAudit}
         past={auditRows}
         empty="None yet. Redo it monthly."
+      />
+
+      <Tool
+        title="Self-interview"
+        blurb="Answer the eleven questions every mentor got, about yourself."
+        action="New interview"
+        onStart={startInterview}
+        past={interviewRows}
+        empty="None yet. Redo it every year and compare."
       />
     </div>
   );

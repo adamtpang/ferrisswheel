@@ -9,7 +9,10 @@ income (4HWW, Definition step), built 2026-12-12 at `/dreamline/[id]`, storage `
 storage `ferrisswheel-audits-v1` (`src/lib/audits.ts`): list, 80/20 split of good and trouble, more/keep/cut, not-to-do list.
 Tool 4: morning and evening journal (Tools of Titans), built 2026-12-12 at `/journal/[YYYY-MM-DD]`, one page
 per day, storage `ferrisswheel-journal-v1` (`src/lib/journal.ts`), streak on home. Generic name only, never the
-branded journal's name. Use the book's structure and math only, never its text: the repo is public. Never put Tim's name or branding in the UI beyond the footer credit.
+branded journal's name.
+Tool 5: self-interview (Tribe of Mentors' 11 questions, paraphrased, never quoted), built 2026-12-12 at
+`/interview/[id]`, storage `ferrisswheel-interviews-v1` (`src/lib/interviews.ts`), yearly, review compares with the
+previous interview. Use the book's structure and math only, never its text: the repo is public. Never put Tim's name or branding in the UI beyond the footer credit.
 Session name: `🎡 ferrisswheel`.
 
 ## Deployment record (2026-11-21)

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import * as audits from "@/lib/audits";
 import * as dreams from "@/lib/dreamlines";
 import { fmtMonth, fmtShort, newRun, parseRuns, revisitDate, saveRun, serverSnapshot, snapshot, subscribe } from "@/lib/runs";
 
@@ -51,6 +52,8 @@ export default function Home() {
   const runs = useMemo(() => (raw === null ? null : parseRuns(raw)), [raw]);
   const rawDreams = useSyncExternalStore(dreams.subscribe, dreams.snapshot, dreams.serverSnapshot);
   const dreamlines = useMemo(() => (rawDreams === null ? null : dreams.parseDreamlines(rawDreams)), [rawDreams]);
+  const rawAudits = useSyncExternalStore(audits.subscribe, audits.snapshot, audits.serverSnapshot);
+  const auditList = useMemo(() => (rawAudits === null ? null : audits.parseAudits(rawAudits)), [rawAudits]);
 
   function start() {
     const run = newRun();
@@ -62,6 +65,12 @@ export default function Home() {
     const dl = dreams.newDreamline();
     dreams.saveDreamline(dl);
     router.push(`/dreamline/${dl.id}`);
+  }
+
+  function startAudit() {
+    const a = audits.newAudit();
+    audits.saveAudit(a);
+    router.push(`/audit/${a.id}`);
   }
 
   const runRows: Row[] | null =
@@ -91,6 +100,25 @@ export default function Home() {
       };
     }) ?? null;
 
+  const auditRows: Row[] | null =
+    auditList?.map((a) => {
+      const top = audits.pareto(a, "good");
+      return {
+        id: a.id,
+        href: `/audit/${a.id}`,
+        title: a.area.trim() || "80/20 audit",
+        meta: `${fmtShort(a.createdAt)} · redo ${fmtMonth(audits.revisitDate(a))}`,
+        figure: top.top.length ? (
+          <>
+            {top.top.length} <span className="text-muted-foreground">of</span> {top.scored}
+          </>
+        ) : (
+          "-"
+        ),
+        figureLabel: "bring 80%",
+      };
+    }) ?? null;
+
   return (
     <div className="space-y-6">
       <header className="space-y-2 pb-2">
@@ -114,6 +142,15 @@ export default function Home() {
         onStart={startDreamline}
         past={dreamRows}
         empty="None yet."
+      />
+
+      <Tool
+        title="80/20 audit"
+        blurb="Find the few things that bring most of the good, and most of the trouble."
+        action="New audit"
+        onStart={startAudit}
+        past={auditRows}
+        empty="None yet. Redo it monthly."
       />
     </div>
   );

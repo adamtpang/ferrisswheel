@@ -9,7 +9,7 @@ Sources read: 4-Hour Workweek, Tools of Titans, Tribe of Mentors, 4-Hour Chef, a
 excerpt of the 4-Hour Body (the only copy on disk). Ranked on: works fully on-device, gives a
 reason to come back, is Tim's own or his core framing, and connects to the tools already built.
 
-1. **80/20 audit + not-to-do list** (4HWW, Pareto chapter). List customers, activities or people,
+1. **80/20 audit + not-to-do list** (BUILT 2026-12-12, `/audit/[id]`) (4HWW, Pareto chapter). List customers, activities or people,
    score value and pain, sort, see the few driving most results and most problems, tag each
    multiply / passive / cut, keep a standing not-to-do list. Monthly. Has real math.
 2. **Today's one thing** (4HWW daily two tasks + Titans focus block). Evening or morning: list what
